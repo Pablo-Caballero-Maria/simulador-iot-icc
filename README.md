@@ -21,7 +21,7 @@ insuficiencia cardíaca.
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
 ![three.js](https://img.shields.io/badge/three.js-React_Three_Fiber-000000?logo=threedotjs)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
-![Vitest](https://img.shields.io/badge/Vitest-129_tests-6E9F18?logo=vitest&logoColor=white)
+![Vitest](https://img.shields.io/badge/Vitest-135_tests-6E9F18?logo=vitest&logoColor=white)
 ![Playwright](https://img.shields.io/badge/Playwright-18_tests_e2e-2EAD33?logo=playwright&logoColor=white)
 ![PWA](https://img.shields.io/badge/PWA-funciona_sin_conexi%C3%B3n-5A0FC8?logo=pwa&logoColor=white)
 ![Vercel](https://img.shields.io/badge/Vercel-desplegada-000000?logo=vercel)
@@ -205,8 +205,14 @@ pausa o reinicia; cada escenario explica qué observar:
 | Escenario base: todo a la nube | 70 MB al día, menos batería y un aviso que depende de la red                        |
 | Batería baja                   | avisos al 20 % y al 10 % y modo de solo alarmas al 5 %                              |
 
+La simulación corre toda en el navegador, en un **Web Worker** ([Comlink](https://github.com/GoogleChromeLabs/comlink)):
+a 6 h/s pide decenas de milisegundos por fotograma, que ya no le quita a la página ni a la escena 3D. En cada
+fotograma la página le pide avanzar y pinta la foto que devuelve (más detalle en
+[`docs/ARQUITECTURA.md`](docs/ARQUITECTURA.md#7-interfaz)).
+
 Tras la primera visita el simulador **funciona sin conexión**: un _service worker_ (Serwist) guarda la web entera
-(three.js y la red neuronal incluidas) y las tres páginas, y la simulación corre toda en el navegador. Tiene tema
+(three.js y la red neuronal incluidas) y las tres páginas, y sirve los scripts de los workers con la URL con la que se
+piden, de la que Turbopack saca su configuración. Tiene tema
 claro (el de siempre) y oscuro, con el botón de la barra superior, y mientras se descarga la escena 3D se ve su
 esqueleto. El texto 3D usa una fuente servida por la propia web (Noto Sans, OFL), no descargada de un CDN.
 
@@ -214,7 +220,8 @@ esqueleto. El texto 3D usa una fuente servida por la propia web (Noto Sans, OFL)
   de React Hook Form validado con Zod: un valor fuera de rango se explica y los resultados siguen con el último
   válido).
 - **«Compruébalo en tu navegador»** («Cómo funciona»): repite la semana normal de la memoria con semillas nuevas,
-  cada una en un Web Worker, y la pone junto a la media publicada (TanStack Query guarda cada resultado).
+  cada una en su propio Web Worker (con Comlink), y la pone junto a la media publicada (TanStack Query guarda cada
+  resultado).
 - **Seguridad**: todas las respuestas llevan una Content Security Policy (solo la propia web; `blob:` para el
   worker del texto 3D), HSTS, `nosniff`, sin incrustar, `Referrer-Policy`, `Cross-Origin-Opener-Policy` y
   `Permissions-Policy` (`src/lib/security-headers.ts`). Zod va sin `eval`, como exige el CSP. En Vercel, el
@@ -267,7 +274,8 @@ src/
     scenarios.ts  Escenarios guiados
     economics.ts  Modelo económico (apartado 6.15)
   components/     Interfaz: escena 3D (React Three Fiber), paneles y páginas
-  lib/            Estado (zustand), bucle de simulación en el navegador y tema claro/oscuro
+  sim/host.ts     La simulación vista desde fuera: lo que corre en el Web Worker y las fotos que devuelve
+  lib/            Estado (zustand), el bucle que mueve la simulación, los Web Workers (Comlink) y el tema
   sw/             El service worker (worker.ts): qué guarda y cómo
   app/            Rutas de Next.js: /, /como-funciona, /economia, /~offline; el service worker
                   (/serwist/sw.js) y el icono de la web
@@ -295,7 +303,8 @@ flowchart LR
 | Prueba                        | Qué comprueba                                                                                                                                                                                                                                                                                                                                                     |
 | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `src/sim/**/*.test.ts`        | vectores de la RFC 8949, tamaños MQTT y TLS, detector de QRS (sensibilidad y VPP ≥ 99 %), exactitud de la red, formatos binarios, reglas, energía, dispensador y firma, índice de congestión, enlaces e integración de todos los escenarios                                                                                                                       |
-| `src/components/__tests__`    | componentes con Testing Library, incluida la consola conectada al motor, el panel lateral, el botón del tema y el esqueleto de la escena                                                                                                                                                                                                                          |
+| `src/sim/host.test.ts`        | el anfitrión de la simulación en el worker: fotos en datos planos, presupuesto de cálculo, mensajes nuevos, acciones del usuario y lo mismo a través de Comlink                                                                                                                                                                                                   |
+| `src/components/__tests__`    | componentes con Testing Library, incluida la consola conectada al motor (en un `MessageChannel` que hace de worker), el panel lateral, el botón del tema y el esqueleto de la escena                                                                                                                                                                              |
 | `src/lib`, `src/sw`           | el tema, la luz del día de la escena, los supuestos económicos (zod), la semana en el worker (TanStack Query), las cabeceras de seguridad y qué peticiones guarda el service worker                                                                                                                                                                               |
 | `e2e/` (Playwright, 18 tests) | recorrido guiado, escena 3D, icono, barra superior, escenarios de taquicardia ventricular, fibrilación auricular y órdenes falsas, paneles y páginas «Cómo funciona» (con la semana en el navegador) y «Economía» (con un valor exacto y uno fuera de rango), sin conexión, el tema, las cabeceras de seguridad, sin errores ni violaciones del CSP en la consola |
 
@@ -347,7 +356,7 @@ Usa los metadatos de [CITATION.cff](CITATION.cff) (_Cite this repository_ en Git
 ## Tecnologías y licencia
 
 Next.js 16 (App Router), React 19, TypeScript estricto, Tailwind CSS 4, three.js con React Three Fiber y drei, zustand,
-TanStack Query, React Hook Form, Zod, Motion, @noble/curves (ECDSA), Vitest y Testing Library, Playwright, ESLint y
+TanStack Query, Comlink (Web Workers), React Hook Form, Zod, Motion, @noble/curves (ECDSA), Vitest y Testing Library, Playwright, ESLint y
 Prettier. Despliegue en Vercel, con Web Analytics
 (visitas, sin cookies) y Speed Insights (Core Web Vitals de visitas reales) solo en el build que hace Vercel.
 El icono de la web es el icono _heart-pulse_ de [Lucide](https://lucide.dev) (licencia ISC).

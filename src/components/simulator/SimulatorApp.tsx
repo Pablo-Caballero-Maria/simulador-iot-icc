@@ -33,7 +33,7 @@ function readTourSeen(): boolean {
 
 export function SimulatorApp() {
   const load = useSimStore((s) => s.load);
-  const ready = useSimStore((s) => s.sim !== null);
+  const ready = useSimStore((s) => s.view !== null);
   const panel = useSimStore((s) => s.panel);
   const tourSeen = useSyncExternalStore(noSubscription, readTourSeen, () => true);
   const [manualStep, setManualStep] = useState<number | null>(null);
@@ -42,7 +42,7 @@ export function SimulatorApp() {
   const tourStep = manualStep ?? (!tourSeen && !tourClosed ? 0 : null);
 
   useEffect(() => {
-    if (!useSimStore.getState().sim) load("normal");
+    if (!useSimStore.getState().view) void load("normal");
     return startSimulationLoop();
   }, [load]);
 

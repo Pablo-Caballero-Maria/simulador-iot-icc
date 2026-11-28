@@ -2,16 +2,18 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import type { ReactNode } from "react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { ReproduceWeek } from "@/components/results/ReproduceWeek";
 import { runNormalWeek } from "@/sim/experiments";
-import { fakeWorker } from "@/test/fake-worker";
+import { brokenWorker, channelTo, fakeWorker } from "@/test/fake-worker";
 import { EconomicsCalculator } from "@/components/economics/EconomicsCalculator";
 import { ClinicalConsole } from "@/components/panels/ClinicalConsole";
 import { LevelBadge } from "@/components/ui/primitives";
 import { Caption } from "@/components/simulator/SceneOverlay";
 import { ToolPanel, ToolRail } from "@/components/simulator/ToolPanel";
 import { useSimStore } from "@/lib/sim-store";
+import { connectSimEngine, simEngine } from "@/lib/simulation-engine";
+import { SimulationHost } from "@/sim/host";
 import { MINUTE } from "@/sim/core/time";
 
 describe("LevelBadge", () => {
@@ -80,12 +82,8 @@ describe("ReproduceWeek", () => {
 
   it("simula semanas con semillas nuevas junto a la media de la memoria", async () => {
     const run = runNormalWeek(6, 1);
-    const createWorker = vi.fn(
-      () =>
-        fakeWorker((request: unknown) => ({
-          ok: true,
-          run: { ...run, seed: (request as { seed: number }).seed },
-        })) as unknown as Worker,
+    const createWorker = vi.fn(() =>
+      fakeWorker({ run: (request: { seed: number }) => ({ ...run, seed: request.seed }) }),
     );
     renderWithQuery(<ReproduceWeek published={published} createWorker={createWorker} />);
     expect(screen.getByRole("row", { name: /Memoria/ })).toHaveTextContent("46,1 días");
@@ -104,55 +102,53 @@ describe("ReproduceWeek", () => {
   });
 
   it("dice si la simulación falla", async () => {
-    renderWithQuery(
-      <ReproduceWeek published={published} createWorker={() => fakeWorker(null, "sin memoria") as unknown as Worker} />,
-    );
+    renderWithQuery(<ReproduceWeek published={published} createWorker={() => brokenWorker("sin memoria")} />);
     fireEvent.click(screen.getByRole("button", { name: "Simular una semana" }));
     expect(await screen.findByText("No se pudo simular: sin memoria")).toBeInTheDocument();
   });
 });
 
-describe("Consola clínica conectada a la simulación", () => {
-  beforeEach(() => {
-    act(() => useSimStore.getState().load("attack"));
-  });
+/** Avanza la simulación del worker `seconds` y guarda la foto, con los datos de los paneles. */
+const advance = async (seconds: number) =>
+  act(async () => useSimStore.getState().applyFrame(await simEngine().step(seconds, 60_000, true)));
 
-  it("muestra cómo el dispensador rechaza las órdenes del atacante", () => {
-    const sim = useSimStore.getState().sim!;
-    act(() => {
-      sim.advance(5 * MINUTE);
-      useSimStore.getState().refresh();
-    });
+// El worker de la simulación lo hace un MessageChannel con un SimulationHost nuevo en cada prueba (y
+// el store empieza sin simulación, como al abrir la página).
+beforeEach(() => {
+  connectSimEngine(() => channelTo(new SimulationHost()));
+  useSimStore.setState({ view: null, snapshot: null, details: null, narrations: [], log: [] });
+});
+afterAll(() => connectSimEngine());
+
+describe("Consola clínica conectada a la simulación", () => {
+  it("muestra cómo el dispensador rechaza las órdenes del atacante", async () => {
+    await act(() => useSimStore.getState().load("attack"));
+    await advance(5 * MINUTE);
     render(<ClinicalConsole />);
     expect(screen.getByText(/Rechazada por el dispensador: firma no válida/)).toBeInTheDocument();
     expect(screen.getByText(/Rechazada por el dispensador: orden ya ejecutada/)).toBeInTheDocument();
   });
 
-  it("en modo manual el usuario puede atender una alerta crítica", () => {
-    act(() => {
-      useSimStore.getState().setParam("staff", "mode", "manual");
-      useSimStore.getState().load("vt");
+  it("en modo manual el usuario puede atender una alerta crítica", async () => {
+    await act(async () => {
+      await useSimStore.getState().setParam("staff", "mode", "manual");
+      await useSimStore.getState().load("vt");
     });
-    const sim = useSimStore.getState().sim!;
-    expect(sim.params.staff.mode).toBe("manual");
-    act(() => {
-      sim.advance(2 * MINUTE);
-      useSimStore.getState().refresh();
-    });
+    expect(useSimStore.getState().details?.params.staff.mode).toBe("manual");
+    await advance(2 * MINUTE);
     render(<ClinicalConsole />);
-    act(() => fireEvent.click(screen.getByRole("button", { name: "Atender" })));
-    const alert = sim.platform.alerts.find((a) => a.code === "vt")!;
-    expect(alert.ackBy).toBe("Usuario (consola)");
-    expect(sim.platform.ambulance.phase).toBe("outbound");
+    fireEvent.click(screen.getByRole("button", { name: "Atender" }));
+    await waitFor(() =>
+      expect(useSimStore.getState().details!.alerts.find((a) => a.code === "vt")!.ackBy).toBe("Usuario (consola)"),
+    );
+    expect(useSimStore.getState().details!.ambulance.phase).toBe("outbound");
   });
 });
 
 describe("Interfaz minimalista", () => {
-  beforeEach(() => {
-    act(() => {
-      useSimStore.getState().load("vt");
-      useSimStore.setState({ panel: null });
-    });
+  beforeEach(async () => {
+    await act(() => useSimStore.getState().load("vt"));
+    act(() => useSimStore.setState({ panel: null }));
   });
 
   it("abre un único panel lateral a la vez y lo cierra al pulsar de nuevo", () => {
@@ -172,14 +168,10 @@ describe("Interfaz minimalista", () => {
     expect(screen.queryByRole("complementary")).not.toBeInTheDocument();
   });
 
-  it("muestra solo la última explicación sobre la escena", () => {
-    const sim = useSimStore.getState().sim!;
-    act(() => {
-      sim.advance(MINUTE);
-      useSimStore.getState().refresh();
-    });
+  it("muestra solo la última explicación sobre la escena", async () => {
+    await advance(MINUTE);
     render(<Caption />);
-    const latest = useSimStore.getState().narrations[0];
+    const latest = useSimStore.getState().narrations[0]!;
     expect(screen.getAllByRole("status")).toHaveLength(1);
     expect(screen.getByText(latest.title)).toBeInTheDocument();
     act(() => fireEvent.click(screen.getByRole("button", { name: "Ver todas las explicaciones" })));

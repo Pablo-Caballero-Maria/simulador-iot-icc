@@ -91,11 +91,7 @@ const PANELS: PanelDef[] = [
 export function ToolRail({ onTour }: { onTour: () => void }) {
   const panel = useSimStore((s) => s.panel);
   const toggle = useSimStore((s) => s.togglePanel);
-  const pending = useSimStore(
-    (s) =>
-      (s.sim?.platform.alerts.filter((a) => a.status === "open").length ?? 0) +
-      (s.sim?.platform.orders.filter((o) => o.status === "propuesta").length ?? 0),
-  );
+  const pending = useSimStore((s) => s.details?.pending ?? 0);
   return (
     <nav
       aria-label="Paneles de información"

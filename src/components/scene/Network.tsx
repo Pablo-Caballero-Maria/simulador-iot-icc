@@ -29,18 +29,18 @@ export function Links() {
   const bleLine = useRef<Line2>(null);
   const cellLine = useRef<Line2>(null);
   useFrame(() => {
-    const sim = useSimStore.getState().sim;
-    if (!sim) return;
+    const view = useSimStore.getState().view;
+    if (!view) return;
     if (bleLine.current) {
       bleLine.current.geometry.setPositions([...wearableWorld, ...STATION_POS]);
       const mat = bleLine.current.material;
-      const connected = sim.ble.state === "connected";
-      mat.color.set(connected ? (sim.ble.phy === "coded" ? "#d97706" : LINK_COLORS.ble) : "#94a3b8");
+      const connected = view.ble.state === "connected";
+      mat.color.set(connected ? (view.ble.phy === "coded" ? "#d97706" : LINK_COLORS.ble) : "#94a3b8");
       mat.opacity = connected ? 0.85 : 0.25;
-      mat.dashed = !connected || sim.ble.phy === "coded";
+      mat.dashed = !connected || view.ble.phy === "coded";
     }
     if (cellLine.current) {
-      const tech = sim.cell.tech;
+      const tech = view.cell.tech;
       const mat = cellLine.current.material;
       mat.color.set(tech === "lte-m" ? LINK_COLORS["lte-m"] : tech === "nb-iot" ? LINK_COLORS["nb-iot"] : "#e11d48");
       mat.dashed = tech === null;

@@ -1,5 +1,5 @@
 /**
- * Los mensajes entre la página y el worker de la semana normal, validados con zod en los dos
+ * Lo que viaja entre la página y el worker de la semana normal, validado con zod en los dos
  * sentidos: lo que llega por postMessage no lo comprueba TypeScript.
  */
 import { z } from "@/lib/zod";
@@ -30,10 +30,3 @@ export const normalWeekRunSchema = z.object({
   bleDisconnectedPct: finite,
   duplicates: z.number().int().nonnegative(),
 }) satisfies z.ZodType<NormalWeekRun>;
-
-export const workerReplySchema = z.discriminatedUnion("ok", [
-  z.object({ ok: z.literal(true), run: normalWeekRunSchema }),
-  z.object({ ok: z.literal(false), error: z.string() }),
-]);
-
-export type WorkerReply = z.infer<typeof workerReplySchema>;

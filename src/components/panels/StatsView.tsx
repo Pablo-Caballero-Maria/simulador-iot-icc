@@ -22,8 +22,8 @@ const BLOCK_COLORS = [
 
 export function StatsView() {
   const s = useSimStore((st) => st.snapshot);
-  const sim = useSimStore((st) => st.sim);
-  if (!s || !sim) return null;
+  const details = useSimStore((st) => st.details);
+  if (!s || !details) return null;
   // Las tasas diarias solo son representativas tras un día completo; antes se muestran los totales.
   const fullDay = s.data.elapsedDays >= 1;
   const hours = s.data.elapsedDays * 24;
@@ -31,8 +31,8 @@ export function StatsView() {
   const perDay = (perDayValue: number, total: number) =>
     fullDay ? `${formatBytes(perDayValue)}/día` : formatBytes(total);
   const p95 = s.alerts.consoleP95;
-  const health = sim.params.wearable.batteryHealth;
-  const breakdown = sim.wearable.averageBreakdown();
+  const health = details.params.wearable.batteryHealth;
+  const breakdown = details.breakdown;
   const totalI = Object.values(breakdown).reduce((a, b) => a + b, 0) || 1;
   const rawWan = 70.4e6;
 
@@ -158,7 +158,7 @@ export function StatsView() {
             hint="La simulación conoce el ritmo real del paciente"
           />
         </div>
-        <ConfusionTable matrix={sim.metrics.confusion} />
+        <ConfusionTable matrix={details.confusion} />
       </Section>
 
       <Section title="Congestión (índice y peso)" collapsible>
@@ -166,18 +166,18 @@ export function StatsView() {
           height={130}
           xLabel="días"
           formatX={(x) => formatNumber(x, 1)}
-          threshold={{ y: sim.params.cloud.congestionThreshold, label: "umbral" }}
+          threshold={{ y: details.params.cloud.congestionThreshold, label: "umbral" }}
           series={[
             {
               label: "Índice de congestión",
               color: "#ca8a04",
-              points: sim.station.congestionResults.map((c) => ({ x: c.day + 8 / 24, y: c.index })),
+              points: details.congestion.map((c) => ({ x: c.day + 8 / 24, y: c.index })),
             },
             {
               label: "Peso (kg)",
               color: "#0891b2",
               axis: "right",
-              points: sim.platform.weights.filter((w) => w.valid).map((w) => ({ x: (w.t + 6 * 3600) / DAY, y: w.kg })),
+              points: details.weights.map((w) => ({ x: (w.t + 6 * 3600) / DAY, y: w.kg })),
             },
           ]}
         />

@@ -162,8 +162,8 @@ export function PottedPlant({ p, s = 1 }: { p: V3; s?: number }) {
 export function StreetLamps({ lamps }: { lamps: { p: V3; rotY?: number }[] }) {
   const glow = useRef<MeshStandardMaterial>(null);
   useFrame(() => {
-    const sim = useSimStore.getState().sim;
-    if (glow.current) glow.current.emissiveIntensity = sim ? 2.2 * streetLights(sim.now) : 0;
+    const view = useSimStore.getState().view;
+    if (glow.current) glow.current.emissiveIntensity = view ? 2.2 * streetLights(view.now) : 0;
   });
   return (
     <group>

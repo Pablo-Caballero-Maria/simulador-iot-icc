@@ -42,7 +42,7 @@ export function ParamsPanel() {
 
 function Control({ control: c }: { control: ParamControl }) {
   const value = useSimStore((s) => {
-    const params = s.sim?.params ?? s.baseParams;
+    const params = s.details?.params ?? s.baseParams;
     return (params[c.group] as Record<string, unknown>)[c.key];
   });
   const setParam = useSimStore((s) => s.setParam);
@@ -71,7 +71,7 @@ function Control({ control: c }: { control: ParamControl }) {
             id={id}
             type="checkbox"
             checked={Boolean(value)}
-            onChange={(e) => setParam(c.group, c.key, e.target.checked, restart)}
+            onChange={(e) => void setParam(c.group, c.key, e.target.checked, restart)}
             className="h-3.5 w-3.5 accent-cyan-700"
           />
           {label}
@@ -87,7 +87,7 @@ function Control({ control: c }: { control: ParamControl }) {
         <select
           id={id}
           value={String(value)}
-          onChange={(e) => setParam(c.group, c.key, e.target.value, restart)}
+          onChange={(e) => void setParam(c.group, c.key, e.target.value, restart)}
           className="w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs text-slate-900"
         >
           {c.options.map((o) => (
@@ -113,7 +113,7 @@ function Control({ control: c }: { control: ParamControl }) {
           max={c.max}
           step={c.step}
           value={num}
-          onChange={(e) => setParam(c.group, c.key, Number(e.target.value), restart)}
+          onChange={(e) => void setParam(c.group, c.key, Number(e.target.value), restart)}
           className="w-full"
         />
         <span className="w-20 text-right font-mono text-[11px] text-cyan-800 tabular-nums">
