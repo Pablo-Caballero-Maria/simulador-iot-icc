@@ -90,8 +90,8 @@ function EcgCanvas({ vibrating }: { vibrating: boolean }) {
     const draw = () => {
       raf = requestAnimationFrame(draw);
       const c = canvas.current;
-      const sim = useSimStore.getState().sim;
-      if (!c || !sim) return;
+      const view = useSimStore.getState().view;
+      if (!c || !view) return;
       const dpr = window.devicePixelRatio || 1;
       const w = c.clientWidth;
       const h = c.clientHeight;
@@ -124,8 +124,8 @@ function EcgCanvas({ vibrating }: { vibrating: boolean }) {
         g.lineTo(w, h - y);
         g.stroke();
       }
-      const display = sim.wearable.ecgDisplay;
-      const detections = sim.wearable.recentDetections;
+      const display = view.wearable.ecgDisplay;
+      const detections = view.wearable.recentDetections;
       if (display) {
         const n = SECONDS * ECG_FS;
         const data = display.samples.subarray(display.samples.length - n);

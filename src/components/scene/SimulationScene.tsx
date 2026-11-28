@@ -59,12 +59,12 @@ function DayNightLights() {
   const day = useRef(new Color("#fff7e6"));
   const night = useRef(new Color("#a5b4fc"));
   useFrame(() => {
-    const sim = useSimStore.getState().sim;
-    if (!sim || !sun.current || !hemi.current) return;
-    const light = daylight(sim.now);
+    const view = useSimStore.getState().view;
+    if (!view || !sun.current || !hemi.current) return;
+    const light = daylight(view.now);
     sun.current.intensity = 1.1 + 1.4 * light;
     sun.current.color.copy(night.current).lerp(day.current, light);
-    sun.current.position.set(Math.cos(((simHour(sim.now) - 6) / 12) * Math.PI) * 60, 15 + 50 * light, 30);
+    sun.current.position.set(Math.cos(((simHour(view.now) - 6) / 12) * Math.PI) * 60, 15 + 50 * light, 30);
     hemi.current.intensity = 1.3 + 0.5 * light;
   });
   return (

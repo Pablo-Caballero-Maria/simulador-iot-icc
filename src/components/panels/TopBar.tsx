@@ -47,7 +47,7 @@ export function TopBar() {
         </button>
         <button
           type="button"
-          onClick={() => load(scenarioId)}
+          onClick={() => void load(scenarioId)}
           aria-label="Reiniciar"
           title="Volver a empezar el escenario"
           className="flex h-8 w-8 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900"
@@ -73,7 +73,7 @@ export function TopBar() {
       </div>
 
       <div className="flex items-baseline gap-2">
-        <span className="font-mono text-xs text-slate-700 tabular-nums" aria-live="off">
+        <span className="font-mono text-xs text-slate-700 tabular-nums" aria-live="off" data-testid="reloj-simulado">
           {clock}
         </span>
         {slowed ? (

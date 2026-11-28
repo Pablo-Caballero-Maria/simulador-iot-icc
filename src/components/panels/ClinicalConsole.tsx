@@ -16,13 +16,12 @@ const CLASS_STYLE: Record<1 | 2 | 3, string> = {
 };
 
 export function ClinicalConsole() {
-  const sim = useSimStore((s) => s.sim);
-  useSimStore((s) => s.snapshot?.t); // se repinta con cada actualización
-  const manual = useSimStore((s) => (s.sim?.params.staff.mode ?? "auto") === "manual");
-  if (!sim) return null;
-  const alerts = [...sim.platform.alerts].reverse();
-  const orders = [...sim.platform.orders].reverse();
-  const amb = sim.platform.ambulance;
+  const details = useSimStore((s) => s.details);
+  const run = useSimStore((s) => s.run);
+  if (!details) return null;
+  const { alerts, orders, ambulance: amb } = details;
+  const now = details.snapshot.t;
+  const manual = details.params.staff.mode === "manual";
 
   return (
     <div className="space-y-5">
@@ -35,18 +34,23 @@ export function ClinicalConsole() {
         <div className="rounded-md border border-sky-300 bg-sky-50 p-2 text-[12px] text-sky-900">
           🚑{" "}
           {amb.phase === "outbound"
-            ? `Ambulancia en camino: llega en ${formatDuration(Math.max(0, amb.arriveAt - sim.now))}`
+            ? `Ambulancia en camino: llega en ${formatDuration(Math.max(0, amb.arriveAt - now))}`
             : amb.phase === "onsite"
               ? "Ambulancia en el domicilio: pasarela móvil emparejada con el wearable"
               : "Ambulancia volviendo al hospital"}
         </div>
       ) : null}
 
-      <Section title={`Alertas (${alerts.length})`}>
+      <Section title={`Alertas (${details.alertCount})`}>
         {alerts.length === 0 ? <p className="text-xs text-slate-500">Sin alertas.</p> : null}
         <ul className="space-y-2">
-          {alerts.slice(0, 30).map((a) => (
-            <AlertCard key={a.id} alert={a} manual={manual} onAck={() => sim.acknowledgeAlert(a.id)} />
+          {alerts.map((a) => (
+            <AlertCard
+              key={a.id}
+              alert={a}
+              manual={manual}
+              onAck={() => void run({ kind: "acknowledge", alertId: a.id })}
+            />
           ))}
         </ul>
       </Section>
@@ -54,12 +58,12 @@ export function ClinicalConsole() {
       <Section title="Órdenes de diurético">
         {orders.length === 0 ? <p className="text-xs text-slate-500">Sin propuestas.</p> : null}
         <ul className="space-y-2">
-          {orders.slice(0, 12).map((o) => (
+          {orders.map((o) => (
             <OrderCard
               key={o.orderId}
               order={o}
-              onSign={() => sim.signOrder(o.orderId)}
-              onReject={() => sim.rejectOrder(o.orderId)}
+              onSign={() => void run({ kind: "sign", orderId: o.orderId })}
+              onReject={() => void run({ kind: "reject", orderId: o.orderId })}
             />
           ))}
         </ul>

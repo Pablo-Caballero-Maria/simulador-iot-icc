@@ -33,6 +33,12 @@ test.describe("sin conexión", () => {
     await page.goto("/");
     await page.getByRole("button", { name: "Cerrar el recorrido" }).click();
     await expect(page.getByRole("button", { name: /Escenario/ })).toBeVisible();
+    // La simulación corre en un Web Worker que llega del service worker: el reloj simulado avanza.
+    const reloj = page.getByTestId("reloj-simulado");
+    await expect(reloj).not.toHaveText("—");
+    const antes = await reloj.textContent();
+    await page.getByRole("button", { name: "Reproducir" }).click();
+    await expect(reloj).not.toHaveText(antes!);
 
     await context.setOffline(false);
   });

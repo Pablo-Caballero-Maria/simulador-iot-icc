@@ -84,9 +84,34 @@ restantes se cancelan. El personal se simula con tiempos de respuesta lognormale
 
 ## 7. Interfaz
 
-`src/lib/sim-store.ts` avanza el motor en cada fotograma con un presupuesto de 10 ms de CPU y publica una «foto» del
-estado ocho veces por segundo. La escena 3D (`src/components/scene`) lee el motor en cada fotograma y anima los
-mensajes que emite el bus de eventos. Los paneles se suscriben a la foto con selectores de zustand.
+El motor corre en un **Web Worker** (`src/lib/simulation.worker.ts`), fuera del hilo de la página: allí
+`SimulationHost` (`src/sim/host.ts`) crea el escenario, lo avanza, aplica lo que hace el usuario (`SimCommand`: una
+arritmia, un ataque, atender una alerta, firmar una orden…) y devuelve en cada paso una foto en datos planos.
+[Comlink](https://github.com/GoogleChromeLabs/comlink) convierte las llamadas de la página en mensajes y las respuestas
+en promesas (`src/lib/simulation-engine.ts`).
+
+```mermaid
+sequenceDiagram
+    participant R as requestAnimationFrame
+    participant S as sim-store (página)
+    participant W as SimulationHost (worker)
+    R->>S: fotograma (tiempo real × velocidad)
+    S->>W: step(segundos, 25 ms de presupuesto, datos de los paneles cada 125 ms)
+    W->>W: advance() a pasos de ≤ 10 min
+    W-->>S: SimFrame: vista de la escena, mensajes y explicaciones nuevos (y paneles)
+    S->>S: cola de paquetes 3D · zustand
+```
+
+`src/lib/sim-store.ts` pide en cada fotograma, mientras se reproduce, que el motor avance el tiempo real transcurrido
+por la velocidad, sin esperar a la respuesta anterior (si aún no ha llegado, el paso siguiente incluye ese tiempo).
+El worker calcula como mucho 25 ms por paso: si no da abasto, la velocidad efectiva baja, pero la página y la escena
+siguen fluidas. La escena 3D (`src/components/scene`) y el monitor de ECG leen en cada fotograma la vista (`SimView`:
+posición y postura del paciente, ritmo, estado del wearable, enlaces, estación, dispensador y ambulancia) y animan los
+mensajes nuevos; los paneles leen, unas ocho veces por segundo, la foto del estado (`SimSnapshot`) y sus datos
+(`SimDetails`: alertas, órdenes, gráficas, matriz de confusión y parámetros efectivos) con selectores de zustand.
+
+La «semana normal» de «Cómo funciona» corre en otro worker (`src/lib/normal-week.worker.ts`), uno por semilla, que se
+cierra al terminar o al salir de la página.
 
 La interfaz es deliberadamente mínima (tema claro): sobre la escena solo hay el estado resumido, la última explicación
 (`Caption`) y el ECG; el resto vive en un único panel lateral (`ToolPanel`) que se abre desde la barra de iconos
@@ -97,7 +122,10 @@ La interfaz es deliberadamente mínima (tema claro): sobre la escena solo hay el
 - `src/sim/**/*.test.ts`: vectores de la RFC 8949, tamaños MQTT y TLS, detector de QRS (sensibilidad y VPP ≥ 99 %),
   exactitud de la red, formatos binarios, reglas, energía (ecuaciones 1, 2 y 4 de la memoria), dispensador y firma,
   índice de congestión, enlaces e integración de todos los escenarios.
-- `src/components/__tests__`: componentes con Testing Library, incluida la consola conectada al motor y el panel
+- `src/sim/host.test.ts`: el anfitrión del worker (fotos en datos planos, presupuesto de cálculo, mensajes nuevos,
+  acciones del usuario) y lo mismo a través de Comlink sobre un `MessageChannel`.
+- `src/components/__tests__`: componentes con Testing Library, incluida la consola conectada al motor (en un
+  `MessageChannel` que hace de worker) y el panel
   lateral (uno a la vez).
 - `e2e/` (Playwright): abre la web en Chromium sin interfaz y recorre el recorrido guiado, la escena 3D, los escenarios
   de taquicardia ventricular, fibrilación auricular y órdenes falsas, los paneles y las páginas «Cómo funciona» y

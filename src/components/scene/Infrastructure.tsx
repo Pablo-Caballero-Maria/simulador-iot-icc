@@ -37,9 +37,9 @@ export function Ground() {
 export function CellTower() {
   const light = useRef<MeshStandardMaterial>(null);
   useFrame(({ clock }) => {
-    const sim = useSimStore.getState().sim;
-    if (!light.current || !sim) return;
-    const tech = sim.cell.tech;
+    const view = useSimStore.getState().view;
+    if (!light.current || !view) return;
+    const tech = view.cell.tech;
     light.current.emissive.set(tech === "lte-m" ? "#fbbf24" : tech === "nb-iot" ? "#fb923c" : "#f43f5e");
     light.current.emissiveIntensity = 1 + Math.sin(clock.elapsedTime * 3);
   });
@@ -235,10 +235,10 @@ export function Ambulance() {
   const group = useRef<Group>(null);
   const beacon = useRef<MeshStandardMaterial>(null);
   useFrame(({ clock }) => {
-    const sim = useSimStore.getState().sim;
-    if (!sim || !group.current || !beacon.current) return;
-    const a = sim.platform.ambulance;
-    const t = sim.now;
+    const view = useSimStore.getState().view;
+    if (!view || !group.current || !beacon.current) return;
+    const a = view.ambulance;
+    const t = view.now;
     let f = 0;
     if (a.phase === "outbound") f = Math.max(0, Math.min(1, (t - a.departAt) / Math.max(1, a.arriveAt - a.departAt)));
     else if (a.phase === "onsite") f = 1;

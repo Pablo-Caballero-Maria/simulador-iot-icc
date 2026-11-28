@@ -22,9 +22,9 @@ export function Patient() {
   const smooth = useRef({ x: 0, z: 0, init: false, yaw: 0 });
 
   useFrame(({ clock }, delta) => {
-    const sim = useSimStore.getState().sim;
-    if (!sim || !root.current || !body.current || !patch.current) return;
-    const p = sim.patient.position();
+    const view = useSimStore.getState().view;
+    if (!view || !root.current || !body.current || !patch.current) return;
+    const p = view.patient.position;
     const s = smooth.current;
     if (!s.init) {
       s.x = p.x;
@@ -45,10 +45,10 @@ export function Patient() {
     if (Math.hypot(dx, dz) > 0.02) s.yaw = Math.atan2(dx, dz);
     root.current.position.set(s.x, 0, s.z);
 
-    const posture = sim.patient.postureAt(sim.now);
+    const posture = view.patient.posture;
     const lying = posture === "supine";
     // Vibración durante la alarma local.
-    const vibrating = sim.wearable.vibratingUntil > sim.now;
+    const vibrating = view.wearable.vibratingUntil > view.now;
     const jitter = vibrating ? Math.sin(clock.elapsedTime * 60) * 0.02 : 0;
     if (lying) {
       // Tumbado a lo largo de la cama (eje x), con la cabeza hacia el cabecero.
@@ -59,13 +59,13 @@ export function Patient() {
       body.current.position.set(jitter, 0, 0);
     }
 
-    const color = sim.wearable.off
+    const color = view.wearable.off
       ? "#475569"
       : vibrating
         ? "#f43f5e"
-        : sim.ble.state === "disconnected"
+        : view.ble.state === "disconnected"
           ? "#64748b"
-          : sim.ble.phy === "coded"
+          : view.ble.phy === "coded"
             ? "#fbbf24"
             : "#22d3ee";
     patch.current.emissive.set(color);
@@ -77,7 +77,7 @@ export function Patient() {
     wearableWorld[2] = s.z;
 
     if (label.current) {
-      const heart = sim.patient.heartStateAt(sim.now);
+      const heart = view.patient.heart;
       const hr = heart.rhythm === "pause" ? "—" : Math.round(heart.hr).toString();
       label.current.textContent = `♥ ${hr} lpm`;
       label.current.style.color = heart.rhythm === "sinus" ? "#334155" : "#e11d48";

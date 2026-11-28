@@ -11,14 +11,14 @@ export function Station() {
   const screen = useRef<MeshStandardMaterial>(null);
   const led = useRef<MeshStandardMaterial>(null);
   useFrame(({ clock }) => {
-    const sim = useSimStore.getState().sim;
-    if (!sim || !screen.current || !led.current) return;
-    const online = sim.station.connected && sim.cell.available;
-    const queued = sim.station.queueLength > 0;
+    const view = useSimStore.getState().view;
+    if (!view || !screen.current || !led.current) return;
+    const online = view.station.connected && view.cell.available;
+    const queued = view.station.queueLength > 0;
     led.current.emissive.set(online ? (queued ? "#fbbf24" : "#34d399") : "#f43f5e");
     led.current.emissiveIntensity = 1.5 + Math.sin(clock.elapsedTime * 4);
     screen.current.emissive.set(
-      sim.station.lastWeight && sim.now - sim.station.lastWeight.t < 120 ? "#22d3ee" : "#0e7490",
+      view.station.lastWeight && view.now - view.station.lastWeight.t < 120 ? "#22d3ee" : "#0e7490",
     );
   });
   const [x, y, z] = STATION_POS;
@@ -52,14 +52,14 @@ export function Dispenser() {
   const tray = useRef<Mesh>(null);
   const body = useRef<MeshStandardMaterial>(null);
   useFrame((_, delta) => {
-    const sim = useSimStore.getState().sim;
-    if (!sim || !carousel.current || !tray.current || !body.current) return;
-    const open = sim.dispenser.trayOpenUntil > sim.now;
+    const view = useSimStore.getState().view;
+    if (!view || !carousel.current || !tray.current || !body.current) return;
+    const open = view.dispenser.trayOpenUntil > view.now;
     carousel.current.rotation.y += open ? delta * 1.5 : 0;
     const targetZ = open ? 0.22 : 0.1;
     tray.current.position.z += (targetZ - tray.current.position.z) * Math.min(1, delta * 6);
-    const lastReject = sim.dispenser.log.findLast((e) => e.kind === "rejected");
-    const rejecting = lastReject && sim.now - lastReject.t < 60;
+    const rejectedAt = view.dispenser.lastRejectionAt;
+    const rejecting = rejectedAt !== null && view.now - rejectedAt < 60;
     body.current.emissive.set(rejecting ? "#f43f5e" : open ? "#a78bfa" : "#000000");
     body.current.emissiveIntensity = rejecting || open ? 0.6 : 0;
   });
@@ -88,10 +88,10 @@ export function Scale() {
   const display = useRef<MeshStandardMaterial>(null);
   const group = useRef<Group>(null);
   useFrame(() => {
-    const sim = useSimStore.getState().sim;
-    if (!sim || !display.current) return;
-    const w = sim.station.lastWeight;
-    const recent = w && sim.now - w.t < 300;
+    const view = useSimStore.getState().view;
+    if (!view || !display.current) return;
+    const w = view.station.lastWeight;
+    const recent = w && view.now - w.t < 300;
     display.current.emissive.set(recent ? (w.valid ? "#34d399" : "#f43f5e") : "#164e63");
   });
   const [x, y, z] = SCALE_POS;

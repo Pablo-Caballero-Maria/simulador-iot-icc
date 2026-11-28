@@ -7,6 +7,21 @@ repositorio.
 
 ## [Sin publicar]
 
+### Cambiado
+
+- **La simulación corre en un Web Worker** (`src/lib/simulation.worker.ts`, con Comlink): la página solo le pide que
+  avance en cada fotograma y pinta la foto que devuelve (`src/sim/host.ts`), así que el motor ya no le quita tiempo a
+  la página ni a la escena 3D (antes tenía 10 ms de cada fotograma). Las acciones de los paneles viajan al worker como
+  comandos.
+- **La «semana normal»** de «Cómo funciona» usa Comlink en lugar de mensajes escritos a mano.
+- Las explicaciones y el registro de mensajes se actualizan unas ocho veces por segundo, con los paneles.
+
+### Corregido
+
+- El _service worker_ sirve los scripts de los Web Workers con la URL con la que se piden: Turbopack lleva en ella
+  (`#params=…`) la configuración del worker, que se perdía al servirlo desde la caché (con la web ya guardada, la
+  semana normal no arrancaba).
+
 ## [1.3.0] - 2026-11-26
 
 ### Añadido

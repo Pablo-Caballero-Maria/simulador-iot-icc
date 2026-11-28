@@ -40,7 +40,7 @@ export function ScenarioPicker() {
                   role="option"
                   aria-selected={s.id === scenarioId}
                   onClick={() => {
-                    load(s.id);
+                    void load(s.id);
                     setPlaying(true);
                     setOpen(false);
                   }}
