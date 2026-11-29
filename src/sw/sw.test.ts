@@ -24,10 +24,17 @@ describe("service worker", () => {
   });
 
   it("da al script de un worker, aunque esté guardado, la URL con la que se pidió (los #params de Turbopack)", async () => {
-    expect(isWorkerScript(info("/_next/static/chunks/turbopack-worker-1.js", "same-origin", "worker"))).toBe(true);
+    expect(isWorkerScript(info("/_next/static/chunks/turbopack-worker-1.js", "same-origin", "worker"))).toBe(
+      true,
+    );
     expect(isWorkerScript(info("/_next/static/chunks/a.js", "no-cors", "script"))).toBe(false);
-    const cached = new Response("importScripts()", { status: 200, headers: { "Content-Type": "text/javascript" } });
-    Object.defineProperty(cached, "url", { value: "https://simulador-iot-icc.vercel.app/_next/static/chunks/w.js" });
+    const cached = new Response("importScripts()", {
+      status: 200,
+      headers: { "Content-Type": "text/javascript" },
+    });
+    Object.defineProperty(cached, "url", {
+      value: "https://simulador-iot-icc.vercel.app/_next/static/chunks/w.js",
+    });
     const copy = withRequestUrl(cached);
     expect(copy.url).toBe("");
     expect(copy.headers.get("Content-Type")).toBe("text/javascript");

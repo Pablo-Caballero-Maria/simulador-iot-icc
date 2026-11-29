@@ -57,7 +57,9 @@ export class BleLink {
     const d = Math.max(distance(a, b), 0.3);
     const walls = wallsBetween(a, b);
     const extra = Math.max(ROOMS[roomAt(a)].extraLossDb, ROOMS[roomAt(b)].extraLossDb);
-    return txPowerDbm - PL_1M - 10 * PATH_LOSS_EXPONENT * Math.log10(d) - walls * wallLossDb - bodyLossDb - extra;
+    return (
+      txPowerDbm - PL_1M - 10 * PATH_LOSS_EXPONENT * Math.log10(d) - walls * wallLossDb - bodyLossDb - extra
+    );
   }
 
   /** Actualiza el enlace con la posición del paciente. Se llama cada segundo. */

@@ -12,7 +12,9 @@ async function esperarServiceWorker(page: Page) {
     if (!navigator.serviceWorker.controller)
       await new Promise((resolve) => navigator.serviceWorker.addEventListener("controllerchange", resolve));
   });
-  await expect.poll(() => page.evaluate(async () => (await (await caches.open("pages")).keys()).length)).toBe(3);
+  await expect
+    .poll(() => page.evaluate(async () => (await (await caches.open("pages")).keys()).length))
+    .toBe(3);
 }
 
 test.describe("sin conexión", () => {

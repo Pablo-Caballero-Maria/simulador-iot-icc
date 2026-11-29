@@ -38,10 +38,9 @@ function inRange({ min, max }: Limits) {
 }
 
 export const assumptionsSchema = z.object(
-  Object.fromEntries(Object.entries(ASSUMPTION_LIMITS).map(([name, limits]) => [name, inRange(limits)])) as Record<
-    AssumptionName,
-    z.ZodNumber
-  >,
+  Object.fromEntries(
+    Object.entries(ASSUMPTION_LIMITS).map(([name, limits]) => [name, inRange(limits)]),
+  ) as Record<AssumptionName, z.ZodNumber>,
 );
 
 export type Assumptions = z.infer<typeof assumptionsSchema>;

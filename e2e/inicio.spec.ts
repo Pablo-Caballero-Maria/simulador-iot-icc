@@ -15,7 +15,9 @@ test("la escena 3D se dibuja", async ({ page }) => {
   // La escena es el lienzo WebGL más grande (el ECG es otro lienzo, pequeño).
   await expect
     .poll(() =>
-      page.evaluate(() => Math.max(...[...document.querySelectorAll("canvas")].map((c) => c.width * c.height))),
+      page.evaluate(() =>
+        Math.max(...[...document.querySelectorAll("canvas")].map((c) => c.width * c.height)),
+      ),
     )
     .toBeGreaterThan(200_000);
 });

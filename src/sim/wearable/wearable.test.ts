@@ -145,7 +145,8 @@ describe("formatos binarios", () => {
     expect(STRIP_BYTES).toBe(15392);
     expect(encodeStrip(new Float32Array(7680), 0, 1, 1).length).toBe(15392);
     expect(
-      encodeAlert({ seq: 1, code: "vt", alertClass: 1, detectedAt: 10, hr: 180, confidence: 0.9, sqi: 1 }).length,
+      encodeAlert({ seq: 1, code: "vt", alertClass: 1, detectedAt: 10, hr: 180, confidence: 0.9, sqi: 1 })
+        .length,
     ).toBe(ALERT_BYTES);
   });
 });

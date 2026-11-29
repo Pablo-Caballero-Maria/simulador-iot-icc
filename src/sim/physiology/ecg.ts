@@ -115,7 +115,8 @@ export class EcgSynth {
       }
       // Artefactos de movimiento: escalones y picos que imitan complejos QRS.
       if (ctx.condition === "noisy") {
-        this.artifactLevel = 0.995 * this.artifactLevel + (this.rng.chance(0.012) ? this.rng.normal(0, 0.9) : 0);
+        this.artifactLevel =
+          0.995 * this.artifactLevel + (this.rng.chance(0.012) ? this.rng.normal(0, 0.9) : 0);
         v += this.artifactLevel;
         if (this.rng.chance(0.006)) v += this.rng.normal(0, 1.4);
       }

@@ -145,7 +145,9 @@ export function detailsOf(sim: Simulation): SimDetails {
     alerts: alerts.slice(-RECENT_ALERTS).reverse(),
     alertCount: alerts.length,
     orders: orders.slice(-RECENT_ORDERS).reverse(),
-    pending: alerts.filter((a) => a.status === "open").length + orders.filter((o) => o.status === "propuesta").length,
+    pending:
+      alerts.filter((a) => a.status === "open").length +
+      orders.filter((o) => o.status === "propuesta").length,
     ambulance: { ...sim.platform.ambulance },
     weights: weights.filter((w) => w.valid).map(({ t, kg }) => ({ t, kg })),
     congestion: sim.station.congestionResults.map(({ day, index }) => ({ day, index })),
@@ -175,7 +177,12 @@ export class SimulationHost {
    * Avanza hasta `seconds` simulados, a pasos de como mucho diez minutos, sin pasar de `budgetMs`
    * de cálculo: si no da tiempo, avanza menos y la velocidad efectiva baja.
    */
-  step(seconds: number, budgetMs: number, details = false, now: () => number = () => performance.now()): SimFrame {
+  step(
+    seconds: number,
+    budgetMs: number,
+    details = false,
+    now: () => number = () => performance.now(),
+  ): SimFrame {
     const sim = this.running();
     const t0 = now();
     const stepSize = Math.max(1, Math.min(seconds, MAX_STEP_S));
@@ -217,9 +224,17 @@ export class SimulationHost {
     const transmissions = sim.transmissions.slice(
       Math.max(this.sentTransmissions, sim.transmissions.length - MAX_TRANSMISSIONS),
     );
-    const narrations = sim.narrations.slice(Math.max(this.sentNarrations, sim.narrations.length - MAX_NARRATIONS));
+    const narrations = sim.narrations.slice(
+      Math.max(this.sentNarrations, sim.narrations.length - MAX_NARRATIONS),
+    );
     this.sentTransmissions = sim.transmissions.length;
     this.sentNarrations = sim.narrations.length;
-    return { advanced, view: viewOf(sim), transmissions, narrations, ...(details ? { details: detailsOf(sim) } : {}) };
+    return {
+      advanced,
+      view: viewOf(sim),
+      transmissions,
+      narrations,
+      ...(details ? { details: detailsOf(sim) } : {}),
+    };
   }
 }

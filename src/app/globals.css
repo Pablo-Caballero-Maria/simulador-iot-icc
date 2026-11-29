@@ -1,3 +1,9 @@
+/*
+ * Tailwind CSS v4, compilado por @tailwindcss/turbopack (next.config.ts). Aquí solo está su
+ * configuración: el tema (fuentes, colores, animaciones), la variante `dark:` y la paleta oscura. Todo
+ * el estilo son clases de utilidad en cada elemento (lo de la página, en <html> y <body> de layout.tsx;
+ * las combinaciones repetidas, en src/components/ui/classes.ts).
+ */
 @import "tailwindcss";
 
 /* `dark:` and the dark palette below apply when the visitor picks the dark theme (light is the
@@ -20,6 +26,30 @@
   /* Acento de la interfaz. */
   --color-accent: #0e7490;
   --color-accent-soft: #ecfeff;
+
+  /* Entradas de los paneles flotantes y de la barra de herramientas. */
+  --animate-rise-in: rise-in 0.35s ease-out;
+  --animate-slide-in: slide-in 0.25s ease-out;
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes slide-in {
+    from {
+      opacity: 0;
+      transform: translateX(16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
 }
 
 /*
@@ -113,75 +143,5 @@
       --color-accent: #22d3ee;
       --color-accent-soft: #083344;
     }
-  }
-}
-
-:root {
-  color-scheme: light;
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-}
-
-html,
-body {
-  background: var(--color-slate-50);
-  color: var(--color-slate-900);
-}
-
-/* Barras de desplazamiento discretas en los paneles. */
-.scroll-thin {
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-slate-300) transparent;
-}
-
-/* Control deslizante con el color de acento. */
-input[type="range"] {
-  accent-color: var(--color-accent);
-}
-
-/* Secciones plegables: sin el triángulo por defecto. */
-summary {
-  list-style: none;
-}
-summary::-webkit-details-marker {
-  display: none;
-}
-
-@keyframes rise-in {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-.animate-rise-in {
-  animation: rise-in 0.35s ease-out;
-}
-
-@keyframes slide-in {
-  from {
-    opacity: 0;
-    transform: translateX(16px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-.animate-slide-in {
-  animation: slide-in 0.25s ease-out;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
   }
 }

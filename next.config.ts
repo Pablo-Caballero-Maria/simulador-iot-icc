@@ -10,6 +10,7 @@ const EXTRA_SOURCES = { "script-src": ["blob:"], "worker-src": ["blob:"] };
 // fuera del bundle del servidor. Todas las respuestas llevan las cabeceras de seguridad de
 // src/lib/security-headers.ts (CSP, HSTS, sin incrustar…).
 const baseConfig = (phase: string): NextConfig => ({
+  reactStrictMode: true,
   poweredByHeader: false,
   async headers() {
     const options = { ...deploymentOptions(), dev: phase === PHASE_DEVELOPMENT_SERVER, extra: EXTRA_SOURCES };

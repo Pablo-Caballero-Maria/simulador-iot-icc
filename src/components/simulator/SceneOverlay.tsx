@@ -8,9 +8,10 @@ import { useCallback, useRef, useState } from "react";
 import { Battery, Bluetooth, ChevronDown, HeartPulse, Info, Signal, X } from "lucide-react";
 import { KIND_COLORS, KIND_LABELS, LINK_COLORS, NODES } from "@/data/system";
 import { type CameraPreset, useSimStore } from "@/lib/sim-store";
-import { useDismiss } from "@/lib/use-dismiss";
+import { useDismiss } from "@/hooks/useDismiss";
 import { formatNumber } from "@/lib/format";
 import { LevelBadge, cx } from "@/components/ui/primitives";
+import { PLAIN_SUMMARY } from "@/components/ui/classes";
 import type { MessageKind, NodeId } from "@/sim/types";
 
 const PRESETS: { id: CameraPreset; label: string }[] = [
@@ -21,7 +22,16 @@ const PRESETS: { id: CameraPreset; label: string }[] = [
   { id: "hospital", label: "Hospital" },
 ];
 
-const LEGEND: MessageKind[] = ["vector", "strip", "alert", "weight", "order", "congestion", "telemetry", "console"];
+const LEGEND: MessageKind[] = [
+  "vector",
+  "strip",
+  "alert",
+  "weight",
+  "order",
+  "congestion",
+  "telemetry",
+  "console",
+];
 
 /** Estado resumido en una sola fila (arriba a la izquierda). */
 export function StatusChips() {
@@ -31,7 +41,9 @@ export function StatusChips() {
   const items = [
     {
       key: "ritmo",
-      icon: <HeartPulse aria-hidden className={cx("h-3.5 w-3.5", sinus ? "text-emerald-600" : "text-rose-600")} />,
+      icon: (
+        <HeartPulse aria-hidden className={cx("h-3.5 w-3.5", sinus ? "text-emerald-600" : "text-rose-600")} />
+      ),
       text: `${s.patient.hr ? `${Math.round(s.patient.hr)} lpm` : "—"}${sinus ? "" : ` · ${s.patient.rhythmLabel}`}`,
       title: `Ritmo real del paciente: ${s.patient.rhythmLabel}`,
       alert: !sinus,
@@ -53,7 +65,12 @@ export function StatusChips() {
     },
     {
       key: "red",
-      icon: <Signal aria-hidden className={cx("h-3.5 w-3.5", s.cellular.tech ? "text-amber-600" : "text-rose-600")} />,
+      icon: (
+        <Signal
+          aria-hidden
+          className={cx("h-3.5 w-3.5", s.cellular.tech ? "text-amber-600" : "text-rose-600")}
+        />
+      ),
       text: s.cellular.tech ? s.cellular.tech.toUpperCase() : "sin red",
       title: `Red móvil: ${s.cellular.tech ? s.cellular.tech.toUpperCase() : "sin servicio"} · RSRP ${s.cellular.rsrp} dBm`,
       alert: !s.cellular.tech,
@@ -146,7 +163,7 @@ export function ViewMenu() {
         <Info aria-hidden className="h-3.5 w-3.5" />
       </button>
       {legend ? (
-        <div className="animate-rise-in absolute top-full right-0 mt-2 w-64 rounded-xl border border-slate-200 bg-white p-3 text-[11px] text-slate-600 shadow-xl">
+        <div className="absolute top-full right-0 mt-2 w-64 animate-rise-in rounded-xl border border-slate-200 bg-white p-3 text-[11px] text-slate-600 shadow-xl">
           <p className="mb-2 leading-snug">
             Haz clic en un componente para ver qué hace. Arrastra para girar y usa la rueda para acercar.
           </p>
@@ -154,7 +171,10 @@ export function ViewMenu() {
           <ul className="grid grid-cols-2 gap-x-3 gap-y-0.5">
             {LEGEND.map((k) => (
               <li key={k} className="flex items-center gap-1.5">
-                <span className="inline-block h-2 w-2 rounded-full" style={{ backgroundColor: KIND_COLORS[k] }} />
+                <span
+                  className="inline-block h-2 w-2 rounded-full"
+                  style={{ backgroundColor: KIND_COLORS[k] }}
+                />
                 {KIND_LABELS[k]}
               </li>
             ))}
@@ -178,7 +198,7 @@ export function NodeCard() {
   if (!node) return null;
   const info = NODES[node];
   return (
-    <div className="animate-rise-in pointer-events-auto w-80 max-w-[calc(100vw-1.5rem)] rounded-2xl border border-slate-200 bg-white/95 p-4 shadow-xl backdrop-blur">
+    <div className="pointer-events-auto w-80 max-w-[calc(100vw-1.5rem)] animate-rise-in rounded-2xl border border-slate-200 bg-white/95 p-4 shadow-xl backdrop-blur">
       <div className="flex items-start justify-between gap-2">
         <h2 className="text-sm font-semibold text-slate-900">{info.name}</h2>
         <button
@@ -198,7 +218,12 @@ export function NodeCard() {
       <p className="mt-2 text-xs leading-relaxed text-slate-600">{info.description}</p>
       <NodeLive node={node} />
       <details className="group mt-2">
-        <summary className="flex cursor-pointer items-center gap-1 text-[11px] font-medium text-cyan-800 select-none">
+        <summary
+          className={cx(
+            PLAIN_SUMMARY,
+            "flex cursor-pointer items-center gap-1 text-[11px] font-medium text-cyan-800 select-none",
+          )}
+        >
           Tecnologías
           <ChevronDown aria-hidden className="h-3 w-3 transition-transform group-open:rotate-180" />
         </summary>
@@ -245,7 +270,10 @@ function NodeLive({ node }: { node: NodeId }) {
       ["Órdenes rechazadas", String(s.metrics.ordersRejected)],
     );
   } else if (node === "tower") {
-    rows.push(["Tecnología", s.cellular.tech?.toUpperCase() ?? "sin servicio"], ["RSRP", `${s.cellular.rsrp} dBm`]);
+    rows.push(
+      ["Tecnología", s.cellular.tech?.toUpperCase() ?? "sin servicio"],
+      ["RSRP", `${s.cellular.rsrp} dBm`],
+    );
   } else if (node === "scale" && s.station.lastWeight) {
     rows.push([
       "Último peso",
@@ -293,13 +321,15 @@ export function Caption() {
       key={latest.id}
       role="status"
       className={cx(
-        "animate-rise-in pointer-events-auto w-[min(30rem,100%)] rounded-2xl border bg-white/95 p-3.5 shadow-lg backdrop-blur",
+        "pointer-events-auto w-[min(30rem,100%)] animate-rise-in rounded-2xl border bg-white/95 p-3.5 shadow-lg backdrop-blur",
         tone,
       )}
     >
       <div className="flex items-start gap-2">
         <LevelBadge level={latest.level} compact />
-        <h2 className="min-w-0 flex-1 text-[13px] leading-snug font-semibold text-slate-900">{latest.title}</h2>
+        <h2 className="min-w-0 flex-1 text-[13px] leading-snug font-semibold text-slate-900">
+          {latest.title}
+        </h2>
         <button
           type="button"
           onClick={() => setDismissed(latest.id)}

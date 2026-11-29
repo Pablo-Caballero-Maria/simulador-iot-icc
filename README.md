@@ -355,10 +355,11 @@ Usa los metadatos de [CITATION.cff](CITATION.cff) (_Cite this repository_ en Git
 
 ## Tecnologías y licencia
 
-Next.js 16 (App Router), React 19, TypeScript estricto, Tailwind CSS 4, three.js con React Three Fiber y drei, zustand,
-TanStack Query, Comlink (Web Workers), React Hook Form, Zod, Motion, @noble/curves (ECDSA), Vitest y Testing Library, Playwright, ESLint y
-Prettier. Despliegue en Vercel, con Web Analytics
-(visitas, sin cookies) y Speed Insights (Core Web Vitals de visitas reales) solo en el build que hace Vercel.
+Next.js 16 (App Router), React 19, TypeScript 6 estricto, Tailwind CSS 4 (solo clases de utilidad: `globals.css`
+guarda únicamente su configuración), three.js con React Three Fiber y drei, zustand, TanStack Query, Comlink (Web
+Workers), React Hook Form, Zod, Motion, @noble/curves (ECDSA), Vitest y Testing Library, Playwright, ESLint 10 y
+Prettier (110 columnas). Despliegue en Vercel, con Web Analytics (visitas, sin cookies) y Speed Insights (Core Web
+Vitals de visitas reales) solo en el build que hace Vercel.
 El icono de la web es el icono _heart-pulse_ de [Lucide](https://lucide.dev) (licencia ISC).
 
 [MIT](LICENSE). Los datos fisiológicos son sintéticos; el simulador no es un producto sanitario.

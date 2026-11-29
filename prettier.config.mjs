@@ -3,7 +3,7 @@
  * recomendado (prettier-plugin-tailwindcss, a partir del tema de globals.css).
  */
 const config = {
-  printWidth: 120,
+  printWidth: 110,
   plugins: ["prettier-plugin-tailwindcss"],
   tailwindStylesheet: "./src/app/globals.css",
 };

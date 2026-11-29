@@ -5,6 +5,7 @@ import { KIND_COLORS, KIND_LABELS, LINK_COLORS, LINK_LABELS, NODES } from "@/dat
 import { useSimStore } from "@/lib/sim-store";
 import { formatBytes, formatDuration, formatSimTime } from "@/lib/format";
 import { cx } from "@/components/ui/primitives";
+import { SCROLL_THIN } from "@/components/ui/classes";
 import type { LinkId, Transmission } from "@/sim/types";
 
 const FILTERS: { id: "all" | LinkId | "wan"; label: string }[] = [
@@ -58,12 +59,16 @@ export function MessageLog() {
                 selected === t.id && "bg-slate-100",
               )}
             >
-              <span className="mt-1 h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: KIND_COLORS[t.kind] }} />
+              <span
+                className="mt-1 h-2 w-2 shrink-0 rounded-full"
+                style={{ backgroundColor: KIND_COLORS[t.kind] }}
+              />
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[11px] text-slate-800">{t.label}</span>
                 <span className="block text-[10px] text-slate-500">
                   <span style={{ color: LINK_COLORS[t.link] }}>{LINK_LABELS[t.link]}</span> ·{" "}
-                  {NODES[t.from].name.split(" ")[0]} → {NODES[t.to].name.split(" ")[0]} · {formatSimTime(t.tStart)}
+                  {NODES[t.from].name.split(" ")[0]} → {NODES[t.to].name.split(" ")[0]} ·{" "}
+                  {formatSimTime(t.tStart)}
                   {t.note ? <span className="text-amber-700"> · {t.note}</span> : null}
                 </span>
               </span>
@@ -143,7 +148,12 @@ function Code({ title, children }: { title: string; children: string }) {
   return (
     <div>
       <div className="mb-1 text-[10px] text-slate-500 uppercase">{title}</div>
-      <pre className="scroll-thin max-h-40 overflow-auto rounded bg-slate-50 p-2 font-mono text-[10px] leading-relaxed break-all whitespace-pre-wrap text-cyan-900">
+      <pre
+        className={cx(
+          SCROLL_THIN,
+          "max-h-40 overflow-auto rounded bg-slate-50 p-2 font-mono text-[10px] leading-relaxed break-all whitespace-pre-wrap text-cyan-900",
+        )}
+      >
         {children}
       </pre>
     </div>

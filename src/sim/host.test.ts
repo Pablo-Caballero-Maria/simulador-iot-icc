@@ -40,7 +40,9 @@ describe("SimulationHost (la simulación del worker)", () => {
     const ids = [...first.transmissions, ...second.transmissions].map((t) => t.id);
     expect(ids.length).toBeGreaterThan(0);
     expect(new Set(ids).size).toBe(ids.length);
-    expect(second.transmissions.every((t) => t.id > Math.max(...first.transmissions.map((x) => x.id)))).toBe(true);
+    expect(second.transmissions.every((t) => t.id > Math.max(...first.transmissions.map((x) => x.id)))).toBe(
+      true,
+    );
   });
 
   it("aplica lo que hace el usuario: un ataque, el modo manual, atender una alerta", () => {

@@ -146,8 +146,11 @@ export class Station implements BleReceiver {
     s.every(10, 10, "station-wan", (t) => this.checkWan(t));
     s.every(nextSlot - 30, HOUR, "station-time-sync", (t) => this.timeSync(t));
     if (this.ctx.params.wearable.mode === "raw") {
-      s.every(this.ctx.params.station.rawUploadPeriodS, this.ctx.params.station.rawUploadPeriodS, "station-raw", (t) =>
-        this.flushRaw(t),
+      s.every(
+        this.ctx.params.station.rawUploadPeriodS,
+        this.ctx.params.station.rawUploadPeriodS,
+        "station-raw",
+        (t) => this.flushRaw(t),
       );
     }
   }
@@ -232,7 +235,13 @@ export class Station implements BleReceiver {
     const r1 = (x: number) => Math.round(x * 10) / 10;
     const r2 = (x: number) => Math.round(x * 100) / 100;
     return [
-      { bn: `urn:dev:tf:${this.id}:w:`, bt: SIM_EPOCH + v.hourStart, n: "hr", u: "beat/min", v: r1(v.hrMean) },
+      {
+        bn: `urn:dev:tf:${this.id}:w:`,
+        bt: SIM_EPOCH + v.hourStart,
+        n: "hr",
+        u: "beat/min",
+        v: r1(v.hrMean),
+      },
       { n: "hr_min", u: "beat/min", v: Math.round(v.hrMin) },
       { n: "hr_max", u: "beat/min", v: Math.round(v.hrMax) },
       { n: "rmssd", u: "s", v: r2(v.rmssdMs / 1000) },
@@ -325,7 +334,9 @@ export class Station implements BleReceiver {
       votes[cls] = (votes[cls] ?? 0) + 1;
     }
     const total = Object.values(votes).reduce((a, b) => a + b, 0);
-    const expected = alert ? ({ af: "af", afRapid: "af", vt: "vt" } as Record<string, string>)[alert.code] : undefined;
+    const expected = alert
+      ? ({ af: "af", afRapid: "af", vt: "vt" } as Record<string, string>)[alert.code]
+      : undefined;
     let verdict: AlertRecord["stationVerdict"] = "confirmada";
     if (expected) {
       const share = (votes[expected] ?? 0) / Math.max(total, 1);
@@ -402,7 +413,13 @@ export class Station implements BleReceiver {
       topic: "obs/peso",
       kind: "weight",
       pack: [
-        { bn: `urn:dev:tf:${this.id}:b:`, bt: SIM_EPOCH + t, n: "weight", u: "kg", v: Math.round(kg * 10) / 10 },
+        {
+          bn: `urn:dev:tf:${this.id}:b:`,
+          bt: SIM_EPOCH + t,
+          n: "weight",
+          u: "kg",
+          v: Math.round(kg * 10) / 10,
+        },
         { n: "valid", vb: valid },
       ],
       priority: 1,
@@ -454,7 +471,8 @@ export class Station implements BleReceiver {
     const sinceNight = night - this.patient.lastPatchChange(night);
     rec.patchExcluded = sinceNight < 2 * DAY;
     rec.patchRecent = sinceNight < DAY;
-    if (this.dayAct && this.dayAct.day === day - 1) this.dayRecord(day - 1).dayActivity = mean(this.dayAct.values);
+    if (this.dayAct && this.dayAct.day === day - 1)
+      this.dayRecord(day - 1).dayActivity = mean(this.dayAct.values);
     const res = congestionIndex(this.history, day);
     this.congestionResults.push(res);
     const threshold = this.ctx.params.cloud.congestionThreshold;
@@ -517,7 +535,12 @@ export class Station implements BleReceiver {
         topic: "evt/alerta",
         kind: "alert",
         pack: [
-          { bn: `urn:dev:tf:${this.id}:`, bt: SIM_EPOCH + alert.detectedAt, n: "alert", vs: String(alert.code) },
+          {
+            bn: `urn:dev:tf:${this.id}:`,
+            bt: SIM_EPOCH + alert.detectedAt,
+            n: "alert",
+            vs: String(alert.code),
+          },
           { n: "class", v: alert.alertClass },
           { n: "hr", u: "beat/min", v: Math.round(alert.hr) },
           { n: "conf", u: "/", v: Math.round(alert.confidence * 100) / 100 },
@@ -551,7 +574,9 @@ export class Station implements BleReceiver {
       tStart: t,
       tEnd: t + 5,
       details: {
-        notes: [`«TF ${this.id}: alerta crítica ${alert.code} ${Math.round(alert.hr)} lpm. Llamar al domicilio.»`],
+        notes: [
+          `«TF ${this.id}: alerta crítica ${alert.code} ${Math.round(alert.hr)} lpm. Llamar al domicilio.»`,
+        ],
       },
     });
     this.ctx.narrate({
@@ -578,7 +603,13 @@ export class Station implements BleReceiver {
       topic: "estado",
       kind: "telemetry",
       pack: [
-        { bn: `urn:dev:tf:${this.id}:`, bt: SIM_EPOCH + t, n: "rsrp", u: "dBm", v: this.ctx.params.cellular.rsrpDbm },
+        {
+          bn: `urn:dev:tf:${this.id}:`,
+          bt: SIM_EPOCH + t,
+          n: "rsrp",
+          u: "dBm",
+          v: this.ctx.params.cellular.rsrpDbm,
+        },
         { n: "rat", vs: this.cell.tech ?? "sin servicio" },
         { n: "queue", v: this.queue.length },
         { n: "ble_rssi", u: "dBm", v: Math.round(this.ble.rssi) },
@@ -695,7 +726,9 @@ export class Station implements BleReceiver {
       createdAt: item.createdAt,
     };
     if (item.pub.alert && !dupOf) item.pub.alert.publishedAt ??= sent.start;
-    this.ctx.scheduler.at(sent.arrival + internetDelay, "broker-rx", (now) => this.broker?.onPublish(pub, now));
+    this.ctx.scheduler.at(sent.arrival + internetDelay, "broker-rx", (now) =>
+      this.broker?.onPublish(pub, now),
+    );
     // QoS 1: si se pierde el PUBACK, la estación reenvía el mensaje con DUP.
     if (!dupOf && this.ctx.rng.chance(this.ctx.params.cellular.pubackLoss)) {
       this.ctx.scheduler.at(sent.arrival + 20, "station-retransmit", (now) => {
@@ -848,7 +881,9 @@ export class Station implements BleReceiver {
       tStart: t,
       tEnd: t + delay,
     });
-    this.ctx.scheduler.after(delay, "wearable-remote-alarm", (now) => this.wearable.remoteAlarm(now, dl.alert));
+    this.ctx.scheduler.after(delay, "wearable-remote-alarm", (now) =>
+      this.wearable.remoteAlarm(now, dl.alert),
+    );
   }
 
   /** Ritmo de llegada de la cola de subida (para la interfaz). */

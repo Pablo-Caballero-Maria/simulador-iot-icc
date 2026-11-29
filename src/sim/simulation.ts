@@ -187,7 +187,11 @@ export class Simulation {
     }
   }
 
-  private onDoseReleased(kind: "basal" | "extra", t: number, order?: Parameters<Dispenser["reportTaken"]>[3]): void {
+  private onDoseReleased(
+    kind: "basal" | "extra",
+    t: number,
+    order?: Parameters<Dispenser["reportTaken"]>[3],
+  ): void {
     this.metrics.dosesDispensed++;
     if (kind === "extra") this.patient.requestVisit("stationFront", t, 8 * 60, "Toma de la dosis adicional");
     const delay = this.rng.uniform(90, 480);

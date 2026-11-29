@@ -16,4 +16,5 @@ export const daylight = (now: number): number => Math.max(0, sunElevation(now));
  * Cuánto lucen las farolas (0–1): apagadas de día, se encienden poco a poco al atardecer, cuando
  * el sol baja de un 25 % de su altura, y del todo cuando se ha puesto.
  */
-export const streetLights = (now: number): number => Math.min(1, Math.max(0, (0.25 - sunElevation(now)) / 0.25));
+export const streetLights = (now: number): number =>
+  Math.min(1, Math.max(0, (0.25 - sunElevation(now)) / 0.25));

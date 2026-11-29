@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { Moon, Sun } from "lucide-react";
 import { applyTheme, currentTheme, oppositeTheme, storeTheme } from "@/lib/theme";
-import { useTheme } from "@/lib/use-theme";
+import { useTheme } from "@/hooks/useTheme";
 
 function browserStorage(): Storage | undefined {
   try {

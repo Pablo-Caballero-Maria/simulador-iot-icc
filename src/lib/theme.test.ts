@@ -35,7 +35,9 @@ describe("tema", () => {
     const stop = subscribeTheme(listener);
     applyTheme("dark");
     expect(currentTheme()).toBe("dark");
-    expect(document.querySelector('meta[name="theme-color"]')?.getAttribute("content")).toBe(THEME_COLORS.dark);
+    expect(document.querySelector('meta[name="theme-color"]')?.getAttribute("content")).toBe(
+      THEME_COLORS.dark,
+    );
     await Promise.resolve(); // MutationObserver avisa en una microtarea
     expect(listener).toHaveBeenCalled();
     stop();

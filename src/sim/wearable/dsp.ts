@@ -24,7 +24,13 @@ export class Biquad {
     const alpha = Math.sin(w) / (2 * q);
     const cos = Math.cos(w);
     const a0 = 1 + alpha;
-    return new Biquad((1 - cos) / 2 / a0, (1 - cos) / a0, (1 - cos) / 2 / a0, (-2 * cos) / a0, (1 - alpha) / a0);
+    return new Biquad(
+      (1 - cos) / 2 / a0,
+      (1 - cos) / a0,
+      (1 - cos) / 2 / a0,
+      (-2 * cos) / a0,
+      (1 - alpha) / a0,
+    );
   }
 
   /** Paso alto Butterworth (Q = 1/√2). */
@@ -33,7 +39,13 @@ export class Biquad {
     const alpha = Math.sin(w) / (2 * q);
     const cos = Math.cos(w);
     const a0 = 1 + alpha;
-    return new Biquad((1 + cos) / 2 / a0, -(1 + cos) / a0, (1 + cos) / 2 / a0, (-2 * cos) / a0, (1 - alpha) / a0);
+    return new Biquad(
+      (1 + cos) / 2 / a0,
+      -(1 + cos) / a0,
+      (1 + cos) / 2 / a0,
+      (-2 * cos) / a0,
+      (1 - alpha) / a0,
+    );
   }
 
   /** Banda eliminada (notch) centrada en `f0`. */
@@ -260,7 +272,8 @@ export function measureQrsWidth(
   maxRight = Number.POSITIVE_INFINITY,
 ): number {
   const len = buf.length;
-  const at = (i: number) => (circular ? buf[((i % len) + len) % len] : buf[Math.min(Math.max(i, 0), len - 1)]);
+  const at = (i: number) =>
+    circular ? buf[((i % len) + len) % len] : buf[Math.min(Math.max(i, 0), len - 1)];
   // Línea base: media del segmento entre 250 y 150 ms antes del pico (segmento PR).
   const b0 = Math.round(0.25 * fs);
   const b1 = Math.round(0.15 * fs);

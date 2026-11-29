@@ -128,7 +128,12 @@ export class Dispenser {
     const last = this.openings.at(-1);
     // Salvaguarda hardware: nunca dos aperturas a menos del intervalo mínimo.
     if (last !== undefined && t - last < p.minIntervalH * HOUR - 1) {
-      this.emit({ kind: "rejected", t, orderId: order?.orderId, reason: "temporizador hardware: intervalo mínimo" });
+      this.emit({
+        kind: "rejected",
+        t,
+        orderId: order?.orderId,
+        reason: "temporizador hardware: intervalo mínimo",
+      });
       return;
     }
     if (this.pills <= 0) {

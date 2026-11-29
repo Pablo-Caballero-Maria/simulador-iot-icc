@@ -11,13 +11,16 @@ export interface RequestInfo {
 }
 
 /** Abrir o recargar una de las páginas de la web. */
-export const isPage = ({ request, sameOrigin }: RequestInfo): boolean => sameOrigin && request.mode === "navigate";
+export const isPage = ({ request, sameOrigin }: RequestInfo): boolean =>
+  sameOrigin && request.mode === "navigate";
 
 /** La página de respaldo es solo para documentos (una imagen o un script que falta, falla sin más). */
-export const isDocument = ({ request }: Pick<RequestInfo, "request">): boolean => request.destination === "document";
+export const isDocument = ({ request }: Pick<RequestInfo, "request">): boolean =>
+  request.destination === "document";
 
 /** El script de un Web Worker (el de la simulación o el de la semana normal). */
-export const isWorkerScript = ({ request }: Pick<RequestInfo, "request">): boolean => request.destination === "worker";
+export const isWorkerScript = ({ request }: Pick<RequestInfo, "request">): boolean =>
+  request.destination === "worker";
 
 /**
  * Una copia de una respuesta sin URL propia, para que la página use la de la petición. Turbopack
@@ -28,4 +31,8 @@ export const isWorkerScript = ({ request }: Pick<RequestInfo, "request">): boole
  * vacía y el navegador usa la de la petición, con su fragmento.
  */
 export const withRequestUrl = (response: Response): Response =>
-  new Response(response.body, { status: response.status, statusText: response.statusText, headers: response.headers });
+  new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers: response.headers,
+  });

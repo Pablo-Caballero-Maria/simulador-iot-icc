@@ -96,7 +96,18 @@ export function computeFeatures(
   const hr = 60 / meanRr;
 
   return {
-    values: [hr, Math.min(...rr), Math.max(...rr), sdnn, rmssd, irregularity, pnn50, qrsWidth, prematureFraction, sqi],
+    values: [
+      hr,
+      Math.min(...rr),
+      Math.max(...rr),
+      sdnn,
+      rmssd,
+      irregularity,
+      pnn50,
+      qrsWidth,
+      prematureFraction,
+      sqi,
+    ],
     beatCount: beats.length,
     hr,
     sqi,
@@ -122,14 +133,16 @@ export function signalQualityIndex(
   const mask = new Uint8Array(n);
   for (const b of beats) {
     const c = Math.round((b.t - t0) * fs);
-    for (let k = c - Math.round(0.1 * fs); k <= c + Math.round(0.12 * fs); k++) if (k >= 0 && k < n) mask[k] = 1;
+    for (let k = c - Math.round(0.1 * fs); k <= c + Math.round(0.12 * fs); k++)
+      if (k >= 0 && k < n) mask[k] = 1;
   }
   // Mediana del valor absoluto de la segunda diferencia fuera del QRS: resalta el
   // ruido de alta frecuencia y no las ondas lentas (T, línea base), y es robusta
   // frente a algún QRS no detectado.
   const diffs: number[] = [];
   for (let i = 2; i < n; i++) {
-    if (!mask[i] && !mask[i - 2]) diffs.push(Math.abs(conditioned[i] - 2 * conditioned[i - 1] + conditioned[i - 2]));
+    if (!mask[i] && !mask[i - 2])
+      diffs.push(Math.abs(conditioned[i] - 2 * conditioned[i - 1] + conditioned[i - 2]));
   }
   const residual = diffs.length > 0 ? 1.4826 * median(diffs) : 0;
   const noiseScore = Math.max(0, Math.min(1, 1 - (residual - 0.008) / 0.035));

@@ -65,11 +65,15 @@ export function congestionIndex(history: readonly DayRecord[], day: number): Con
   const baseZ = vals(day - 14, day - 1, (r) => r.nightImpedance, true);
   const zNight = today?.patchRecent ? undefined : today?.nightImpedance;
   const deltaImpedancePct =
-    zNight !== undefined && baseZ.length >= 5 ? ((mean(baseZ) - zNight) / mean(baseZ)) * 100 : ((partial = true), 0);
+    zNight !== undefined && baseZ.length >= 5
+      ? ((mean(baseZ) - zNight) / mean(baseZ)) * 100
+      : ((partial = true), 0);
 
   const baseR = vals(day - 14, day - 1, (r) => r.nightResp);
   const deltaRespRpm =
-    today?.nightResp !== undefined && baseR.length >= 5 ? today.nightResp - mean(baseR) : ((partial = true), 0);
+    today?.nightResp !== undefined && baseR.length >= 5
+      ? today.nightResp - mean(baseR)
+      : ((partial = true), 0);
 
   const yesterday = byDay.get(day - 1);
   const baseA = vals(day - 15, day - 2, (r) => r.dayActivity);

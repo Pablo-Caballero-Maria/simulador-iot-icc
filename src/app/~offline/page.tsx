@@ -12,8 +12,8 @@ export default function Offline() {
         <WifiOff aria-hidden className="mx-auto h-8 w-8 text-slate-400" />
         <h1 className="text-lg font-semibold text-slate-900">Sin conexión</h1>
         <p className="text-sm text-slate-600">
-          Esta página aún no está guardada en el dispositivo. El simulador y las páginas de texto funcionan sin conexión
-          una vez abierta la web.
+          Esta página aún no está guardada en el dispositivo. El simulador y las páginas de texto funcionan
+          sin conexión una vez abierta la web.
         </p>
         <Link
           href="/"

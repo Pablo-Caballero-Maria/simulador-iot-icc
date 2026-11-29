@@ -90,7 +90,8 @@ export function evaluateEconomics(i: EconomicInputs): EconomicResult {
   const avoided = baseline * i.reduction;
   const treatedAtHome = (baseline - avoided) * i.hadShare;
   // Ecuación (5): ingresos evitados + ingresos que pasan a HaD.
-  const annualSavings = avoided * i.hospitalEpisodeCost + treatedAtHome * (i.hospitalEpisodeCost - i.hadEpisodeCost);
+  const annualSavings =
+    avoided * i.hospitalEpisodeCost + treatedAtHome * (i.hospitalEpisodeCost - i.hadEpisodeCost);
   const netAnnual = annualSavings - opex;
   // Ecuación (6).
   const paybackMonths = netAnnual > 0 ? (capex / netAnnual) * 12 : Number.POSITIVE_INFINITY;

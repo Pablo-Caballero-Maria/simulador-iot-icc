@@ -22,7 +22,11 @@ export function TopBar() {
 
   return (
     <header className="relative z-20 flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-slate-200 bg-white/90 px-3 py-2 backdrop-blur">
-      <Link href="/" className="flex shrink-0 items-center gap-2" title="Simulador IoT · Insuficiencia cardíaca">
+      <Link
+        href="/"
+        className="flex shrink-0 items-center gap-2"
+        title="Simulador IoT · Insuficiencia cardíaca"
+      >
         <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-rose-50 text-rose-600">
           <HeartPulse aria-hidden className="h-4 w-4" />
         </span>
@@ -73,7 +77,11 @@ export function TopBar() {
       </div>
 
       <div className="flex items-baseline gap-2">
-        <span className="font-mono text-xs text-slate-700 tabular-nums" aria-live="off" data-testid="reloj-simulado">
+        <span
+          className="font-mono text-xs text-slate-700 tabular-nums"
+          aria-live="off"
+          data-testid="reloj-simulado"
+        >
           {clock}
         </span>
         {slowed ? (
@@ -84,8 +92,16 @@ export function TopBar() {
       </div>
 
       <nav className="ml-auto flex items-center gap-1 text-xs" aria-label="Otras páginas">
-        <NavLink href="/como-funciona" label="Cómo funciona" icon={<BookOpen aria-hidden className="h-3.5 w-3.5" />} />
-        <NavLink href="/economia" label="Economía" icon={<Calculator aria-hidden className="h-3.5 w-3.5" />} />
+        <NavLink
+          href="/como-funciona"
+          label="Cómo funciona"
+          icon={<BookOpen aria-hidden className="h-3.5 w-3.5" />}
+        />
+        <NavLink
+          href="/economia"
+          label="Economía"
+          icon={<Calculator aria-hidden className="h-3.5 w-3.5" />}
+        />
         <a
           className="flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900"
           href={REPO_URL}

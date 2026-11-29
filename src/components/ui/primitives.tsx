@@ -3,6 +3,7 @@ import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { ChevronDown } from "lucide-react";
 import { LEVELS } from "@/data/system";
 import type { IotLevel } from "@/sim/types";
+import { PLAIN_SUMMARY } from "./classes";
 
 export function cx(...classes: (string | false | null | undefined)[]): string {
   return classes.filter(Boolean).join(" ");
@@ -70,12 +71,16 @@ export function Tabs<T extends string>({
           onClick={() => onChange(t.id)}
           className={cx(
             "relative -mb-px border-b-2 px-2.5 py-2 text-xs font-medium transition-colors",
-            value === t.id ? "border-cyan-700 text-cyan-800" : "border-transparent text-slate-500 hover:text-slate-800",
+            value === t.id
+              ? "border-cyan-700 text-cyan-800"
+              : "border-transparent text-slate-500 hover:text-slate-800",
           )}
         >
           {t.label}
           {t.badge ? (
-            <span className="ml-1.5 rounded-full bg-rose-600 px-1.5 text-[10px] font-bold text-white">{t.badge}</span>
+            <span className="ml-1.5 rounded-full bg-rose-600 px-1.5 text-[10px] font-bold text-white">
+              {t.badge}
+            </span>
           ) : null}
         </button>
       ))}
@@ -129,7 +134,12 @@ export function Section({
   if (collapsible) {
     return (
       <details className="group rounded-xl border border-slate-200 bg-white" open={defaultOpen}>
-        <summary className="flex cursor-pointer items-center justify-between gap-2 px-3 py-2.5 select-none">
+        <summary
+          className={cx(
+            PLAIN_SUMMARY,
+            "flex cursor-pointer items-center justify-between gap-2 px-3 py-2.5 select-none",
+          )}
+        >
           <span className="text-xs font-semibold text-slate-800">{title}</span>
           <span className="flex items-center gap-2">
             {aside}

@@ -24,7 +24,10 @@ const LANE_DASHES = range(-22, 72, 4)
 const ZEBRA = range(11.6, 14.4, 0.7).map((z) => ({ p: [34, 0.013, z] as V3 }));
 
 /** Farolas en la acera norte, con el brazo hacia la calzada. */
-const LAMPS = [-14, -5, 9, 17, 25, 33, 47, 56, 65].map((x) => ({ p: [x, 0, 10.75] as V3, rotY: -Math.PI / 2 }));
+const LAMPS = [-14, -5, 9, 17, 25, 33, 47, 56, 65].map((x) => ({
+  p: [x, 0, 10.75] as V3,
+  rotY: -Math.PI / 2,
+}));
 
 const TREES = [
   // detrás y a los lados de la casa

@@ -270,7 +270,8 @@ export class Wearable {
       },
     });
     this.recentDetections.push(...detected);
-    while (this.recentDetections.length > 0 && this.recentDetections[0].t < t - 12) this.recentDetections.shift();
+    while (this.recentDetections.length > 0 && this.recentDetections[0].t < t - 12)
+      this.recentDetections.shift();
     if (condition === "lead-off") this.hour.leadOff++;
 
     // Reglas de cada segundo: pausa y electrodo desconectado.
@@ -639,7 +640,10 @@ export class Wearable {
               hex: Array.from(msg.bytes.subarray(0, 48), (b) => b.toString(16).padStart(2, "0")).join(" "),
               notes:
                 msg.kind === "vector"
-                  ? [`FC media ${msg.vector.hrMean.toFixed(1)} lpm`, `Batería ${msg.vector.batteryPct.toFixed(0)} %`]
+                  ? [
+                      `FC media ${msg.vector.hrMean.toFixed(1)} lpm`,
+                      `Batería ${msg.vector.batteryPct.toFixed(0)} %`,
+                    ]
                   : undefined,
             },
     });
@@ -657,7 +661,9 @@ export class Wearable {
   flushBuffer(): number {
     if (!this.ble.connected || this.flash.length === 0) return 0;
     const pending = this.flash.splice(0);
-    pending.sort((a, b) => (a.kind === "alert" ? -1 : 0) - (b.kind === "alert" ? -1 : 0) || a.createdAt - b.createdAt);
+    pending.sort(
+      (a, b) => (a.kind === "alert" ? -1 : 0) - (b.kind === "alert" ? -1 : 0) || a.createdAt - b.createdAt,
+    );
     for (const msg of pending) this.transmit(msg, "Enviado tras reconectar");
     return pending.length;
   }
@@ -700,7 +706,8 @@ export class Wearable {
   /** Corriente media por bloque desde el inicio, mA. */
   averageBreakdown(): Record<keyof CurrentBreakdown | "events", number> {
     const out = { ...this.chargeByBlock };
-    for (const k of Object.keys(out) as (keyof typeof out)[]) out[k] = this.elapsed > 0 ? out[k] / this.elapsed : 0;
+    for (const k of Object.keys(out) as (keyof typeof out)[])
+      out[k] = this.elapsed > 0 ? out[k] / this.elapsed : 0;
     return out;
   }
 

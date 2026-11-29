@@ -117,7 +117,12 @@ function queuePackets(transmissions: Transmission[], simNow: number, speed: numb
   for (const tx of transmissions) {
     // Duración visible: la real a la velocidad actual, entre 0,6 y 2,5 s.
     const duration = Math.min(2500, Math.max(600, ((tx.tEnd - tx.tStart) * 1000) / speed));
-    packetQueue.push({ id: ++packetId, tx, start: now + Math.max(0, ((tx.tStart - simNow) * 1000) / speed), duration });
+    packetQueue.push({
+      id: ++packetId,
+      tx,
+      start: now + Math.max(0, ((tx.tStart - simNow) * 1000) / speed),
+      duration,
+    });
   }
   // A velocidades altas se limita el número de paquetes simultáneos.
   if (packetQueue.length > 60) packetQueue.splice(0, packetQueue.length - 60);

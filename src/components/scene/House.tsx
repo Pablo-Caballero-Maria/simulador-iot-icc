@@ -40,7 +40,11 @@ export function House() {
       {/* Suelos de las estancias con su nombre */}
       {indoor.map((r) => (
         <group key={r.id}>
-          <mesh rotation-x={-Math.PI / 2} position={[(r.x0 + r.x1) / 2, 0.02, (r.z0 + r.z1) / 2]} receiveShadow>
+          <mesh
+            rotation-x={-Math.PI / 2}
+            position={[(r.x0 + r.x1) / 2, 0.02, (r.z0 + r.z1) / 2]}
+            receiveShadow
+          >
             <planeGeometry args={[r.x1 - r.x0, r.z1 - r.z0]} />
             <meshStandardMaterial color={FLOOR_COLORS[r.id] ?? "#e5e7eb"} />
           </mesh>
@@ -162,7 +166,13 @@ function Furniture() {
       <Box p={[-4, 1.05, -4.33]} s={[1.3, 0.75, 0.05]} c="#0f172a" emissive="#1e3a8a" />
       <Box p={[-5.7, 0.9, -3.4]} s={[0.4, 1.8, 1.1]} c="#a16207" />
       {[0.45, 0.95, 1.45].map((y) => (
-        <Box key={y} p={[-5.5, y, -3.4]} s={[0.04, 0.3, 0.9]} c={y > 1 ? "#2563eb" : "#dc2626"} shadow={false} />
+        <Box
+          key={y}
+          p={[-5.5, y, -3.4]}
+          s={[0.04, 0.3, 0.9]}
+          c={y > 1 ? "#2563eb" : "#dc2626"}
+          shadow={false}
+        />
       ))}
       <PottedPlant p={[0.55, 0, -4.1]} s={1.2} />
       <Box p={[-5.6, 0.8, -0.4]} s={[0.05, 1.6, 0.05]} c="#334155" />

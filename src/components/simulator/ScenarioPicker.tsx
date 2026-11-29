@@ -4,8 +4,9 @@ import { useCallback, useRef, useState } from "react";
 import { Check, ChevronDown } from "lucide-react";
 import { SCENARIOS } from "@/sim/scenarios";
 import { SPEED_LABELS, useSimStore } from "@/lib/sim-store";
-import { useDismiss } from "@/lib/use-dismiss";
+import { useDismiss } from "@/hooks/useDismiss";
 import { cx } from "@/components/ui/primitives";
+import { SCROLL_THIN } from "@/components/ui/classes";
 
 export function ScenarioPicker() {
   const scenarioId = useSimStore((s) => s.scenarioId);
@@ -31,8 +32,12 @@ export function ScenarioPicker() {
         <ChevronDown aria-hidden className="h-3.5 w-3.5 shrink-0 text-slate-400" />
       </button>
       {open ? (
-        <div className="animate-rise-in absolute top-full left-0 z-30 mt-2 w-[min(26rem,calc(100vw-1.5rem))] overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl">
-          <ul role="listbox" aria-label="Escenarios" className="scroll-thin max-h-[55vh] overflow-y-auto p-1.5">
+        <div className="absolute top-full left-0 z-30 mt-2 w-[min(26rem,calc(100vw-1.5rem))] animate-rise-in overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl">
+          <ul
+            role="listbox"
+            aria-label="Escenarios"
+            className={cx(SCROLL_THIN, "max-h-[55vh] overflow-y-auto p-1.5")}
+          >
             {SCENARIOS.map((s) => (
               <li key={s.id}>
                 <button
@@ -51,7 +56,10 @@ export function ScenarioPicker() {
                 >
                   <Check
                     aria-hidden
-                    className={cx("mt-0.5 h-3.5 w-3.5 shrink-0", s.id === scenarioId ? "text-cyan-700" : "invisible")}
+                    className={cx(
+                      "mt-0.5 h-3.5 w-3.5 shrink-0",
+                      s.id === scenarioId ? "text-cyan-700" : "invisible",
+                    )}
                   />
                   <span className="min-w-0 flex-1">
                     <span className="flex items-center justify-between gap-2">

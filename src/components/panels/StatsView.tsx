@@ -54,7 +54,9 @@ export function StatsView() {
             label="Aviso local (detección → vibración)"
             value={s.alerts.localAlarmLast === null ? "—" : formatDuration(s.alerts.localAlarmLast)}
             hint="Objetivo ≤ 5 s, sin depender de la red"
-            status={s.alerts.localAlarmLast === null ? "neutral" : s.alerts.localAlarmLast <= 5 ? "ok" : "bad"}
+            status={
+              s.alerts.localAlarmLast === null ? "neutral" : s.alerts.localAlarmLast <= 5 ? "ok" : "bad"
+            }
           />
           <Stat
             label={fullDay ? "Red móvil por día" : `Red móvil (${span})`}
@@ -106,7 +108,11 @@ export function StatsView() {
           <Stat
             label="Batería"
             value={formatPct(s.wearable.socPct / 100, 1)}
-            hint={s.wearable.alarmOnly ? "Modo de solo alarmas" : `${formatNumber(s.wearable.usableMah, 0)} mAh útiles`}
+            hint={
+              s.wearable.alarmOnly
+                ? "Modo de solo alarmas"
+                : `${formatNumber(s.wearable.usableMah, 0)} mAh útiles`
+            }
             status={s.wearable.socPct < 10 ? "bad" : s.wearable.socPct < 20 ? "warn" : "ok"}
           />
           <Stat
@@ -124,7 +130,10 @@ export function StatsView() {
               v > 0 ? (
                 <div
                   key={k}
-                  style={{ width: `${(v / totalI) * 100}%`, backgroundColor: BLOCK_COLORS[i % BLOCK_COLORS.length] }}
+                  style={{
+                    width: `${(v / totalI) * 100}%`,
+                    backgroundColor: BLOCK_COLORS[i % BLOCK_COLORS.length],
+                  }}
                   title={`${k === "events" ? "Vibración y avisos" : BLOCK_LABELS[k as keyof typeof BLOCK_LABELS]}: ${formatNumber(v, 4)} mA`}
                 />
               ) : null,
@@ -216,7 +225,9 @@ function ConfusionTable({ matrix }: { matrix: number[][] }) {
   if (total === 0) return null;
   return (
     <table className="w-full border-collapse text-[10px]">
-      <caption className="pb-1 text-left text-slate-500">Ventanas por clase real (filas) y predicha (columnas)</caption>
+      <caption className="pb-1 text-left text-slate-500">
+        Ventanas por clase real (filas) y predicha (columnas)
+      </caption>
       <thead>
         <tr>
           <th />
@@ -231,7 +242,9 @@ function ConfusionTable({ matrix }: { matrix: number[][] }) {
         {matrix.map((row, i) =>
           row.some((v) => v > 0) ? (
             <tr key={RHYTHM_CLASSES[i]}>
-              <th className="py-0.5 pr-1 text-left font-normal text-slate-500">{CLASS_LABELS[RHYTHM_CLASSES[i]]}</th>
+              <th className="py-0.5 pr-1 text-left font-normal text-slate-500">
+                {CLASS_LABELS[RHYTHM_CLASSES[i]]}
+              </th>
               {row.map((v, j) => (
                 <td
                   key={j}
