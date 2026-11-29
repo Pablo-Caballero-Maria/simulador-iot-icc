@@ -254,7 +254,7 @@ El resto de la información se abre bajo demanda, de una en una, desde la barra 
 | `npm test`                 | Tests unitarios y de integración (Vitest)                                          |
 | `npm run test:coverage`    | Tests con cobertura                                                                |
 | `npm run test:e2e`         | Tests de extremo a extremo con Playwright (antes, `npm run build`)                 |
-| `npm run check`            | Lint, tipos, formato y tests                                                       |
+| `npm run check`            | Tipos, lint, formato y tests                                                       |
 | `npm run train:classifier` | Vuelve a entrenar y cuantizar la red del wearable                                  |
 | `npm run results`          | Ejecuta todos los escenarios con varias semillas y guarda las cifras de la memoria |
 
