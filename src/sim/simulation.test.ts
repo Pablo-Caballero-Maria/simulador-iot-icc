@@ -168,7 +168,10 @@ describe("escenarios", () => {
   });
 
   it("duplicados: la ingesta descarta los reenvíos de QoS 1", () => {
-    const sim = new Simulation({ params: mergeParams(DEFAULT_PARAMS, { cellular: { pubackLoss: 0.3 } }), seed: 9 });
+    const sim = new Simulation({
+      params: mergeParams(DEFAULT_PARAMS, { cellular: { pubackLoss: 0.3 } }),
+      seed: 9,
+    });
     sim.adaptFidelity(10000);
     sim.advance(DAY / 2);
     expect(sim.metrics.duplicatesDropped).toBeGreaterThan(0);

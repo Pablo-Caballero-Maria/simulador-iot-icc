@@ -88,7 +88,8 @@ export const SCENARIOS: Scenario[] = [
   {
     id: "decompensation",
     title: "Descompensación congestiva",
-    summary: "Diez días en un minuto: el índice de congestión avisa días antes y el diurético se ajusta en casa.",
+    summary:
+      "Diez días en un minuto: el índice de congestión avisa días antes y el diurético se ajusta en casa.",
     watch: [
       "El paciente retiene líquido: sube el peso y baja la impedancia nocturna.",
       "Hacia el tercer día el índice supera el umbral: alerta de clase 2 y propuesta de diurético.",

@@ -97,7 +97,9 @@ export function contentSecurityPolicy({
     preview ? VERCEL_TOOLBAR : {},
     extra,
   );
-  const directives = Object.entries(policy).map(([directive, sources]) => `${directive} ${sources.join(" ")}`);
+  const directives = Object.entries(policy).map(
+    ([directive, sources]) => `${directive} ${sources.join(" ")}`,
+  );
   if (https) directives.push("upgrade-insecure-requests");
   return directives.join("; ");
 }

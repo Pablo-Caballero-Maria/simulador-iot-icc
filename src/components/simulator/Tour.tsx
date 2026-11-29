@@ -9,7 +9,15 @@ import { TOUR } from "@/data/tour";
 import { useSimStore } from "@/lib/sim-store";
 import { Button, LevelBadge } from "@/components/ui/primitives";
 
-export function Tour({ step, onStep, onClose }: { step: number; onStep: (n: number) => void; onClose: () => void }) {
+export function Tour({
+  step,
+  onStep,
+  onClose,
+}: {
+  step: number;
+  onStep: (n: number) => void;
+  onClose: () => void;
+}) {
   const setCamera = useSimStore((s) => s.setCameraPreset);
   const select = useSimStore((s) => s.selectNode);
   const current = TOUR[step];
@@ -23,7 +31,7 @@ export function Tour({ step, onStep, onClose }: { step: number; onStep: (n: numb
     <div
       role="dialog"
       aria-label="Recorrido guiado"
-      className="animate-rise-in pointer-events-auto w-[min(28rem,100%)] rounded-2xl border border-slate-200 bg-white p-4 shadow-xl"
+      className="pointer-events-auto w-[min(28rem,100%)] animate-rise-in rounded-2xl border border-slate-200 bg-white p-4 shadow-xl"
     >
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
@@ -54,7 +62,10 @@ export function Tour({ step, onStep, onClose }: { step: number; onStep: (n: numb
         </Button>
         <div className="flex gap-1" aria-hidden>
           {TOUR.map((_, i) => (
-            <span key={i} className={`h-1.5 w-1.5 rounded-full ${i === step ? "bg-cyan-700" : "bg-slate-200"}`} />
+            <span
+              key={i}
+              className={`h-1.5 w-1.5 rounded-full ${i === step ? "bg-cyan-700" : "bg-slate-200"}`}
+            />
           ))}
         </div>
         {step < TOUR.length - 1 ? (

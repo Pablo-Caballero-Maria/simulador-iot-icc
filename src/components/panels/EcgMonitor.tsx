@@ -13,7 +13,7 @@ import { ECG_FS } from "@/sim/physiology/ecg";
 import { formatNumber } from "@/lib/format";
 import { cx } from "@/components/ui/primitives";
 import { CANVAS_COLORS } from "@/lib/theme";
-import { useTheme } from "@/lib/use-theme";
+import { useTheme } from "@/hooks/useTheme";
 
 const SECONDS = 6;
 const CLASS_COLORS = ["#059669", "#d97706", "#e11d48", "#7c3aed", "#94a3b8"];
@@ -48,7 +48,10 @@ export function EcgMonitor() {
         </span>
         <ChevronDown
           aria-hidden
-          className={cx("ml-auto h-3.5 w-3.5 shrink-0 text-slate-400 transition-transform", open && "rotate-180")}
+          className={cx(
+            "ml-auto h-3.5 w-3.5 shrink-0 text-slate-400 transition-transform",
+            open && "rotate-180",
+          )}
         />
       </button>
       {open ? (

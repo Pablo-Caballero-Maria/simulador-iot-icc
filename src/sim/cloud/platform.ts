@@ -170,7 +170,10 @@ export class Platform {
       payloadBytes: bytes,
       tStart: t + 0.5,
       tEnd: t + 1.2,
-      details: { json: this.lastFhir, notes: ["HL7 FHIR R4 · códigos LOINC 8867-4 (FC) y 9279-1 (respiración)"] },
+      details: {
+        json: this.lastFhir,
+        notes: ["HL7 FHIR R4 · códigos LOINC 8867-4 (FC) y 9279-1 (respiración)"],
+      },
     });
   }
 
@@ -262,7 +265,8 @@ export class Platform {
       start = h >= 22 ? timeAt(dayIndex(t) + 1, 8) : timeAt(dayIndex(t), 8);
     }
     const median = alert.alertClass === 2 ? 40 * MINUTE : 3 * HOUR;
-    const at = start + Math.min(this.ctx.rng.logNormal(median, 1.8), alert.alertClass === 2 ? 3.8 * HOUR : 12 * HOUR);
+    const at =
+      start + Math.min(this.ctx.rng.logNormal(median, 1.8), alert.alertClass === 2 ? 3.8 * HOUR : 12 * HOUR);
     this.ctx.scheduler.at(at, "ack-routine", (now) =>
       this.acknowledge(alert.id, "Enfermería de telemonitorización", now),
     );
@@ -384,7 +388,8 @@ export class Platform {
     });
     if (labs && this.ctx.params.staff.mode === "auto") {
       let start = t;
-      if (!isBetweenHours(t, 8, 22)) start = hourOfDay(t) >= 22 ? timeAt(dayIndex(t) + 1, 8) : timeAt(dayIndex(t), 8);
+      if (!isBetweenHours(t, 8, 22))
+        start = hourOfDay(t) >= 22 ? timeAt(dayIndex(t) + 1, 8) : timeAt(dayIndex(t), 8);
       const at = start + this.ctx.rng.logNormal(this.ctx.params.staff.signMedianMin * MINUTE, 1.5);
       this.ctx.scheduler.at(at, "cardiologist-sign", (now) => this.signPlan(orders[0].orderId, now));
     }
@@ -541,7 +546,9 @@ export class Platform {
       tEnd: arrival,
       note: "Ataque",
     });
-    this.ctx.scheduler.at(arrival, "attack-rx", (now) => this.station.receiveDownlink({ kind: "order", order }, now));
+    this.ctx.scheduler.at(arrival, "attack-rx", (now) =>
+      this.station.receiveDownlink({ kind: "order", order }, now),
+    );
     return order;
   }
 

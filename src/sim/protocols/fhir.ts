@@ -47,7 +47,11 @@ export function observation(
     resourceType: "Observation",
     status: "final",
     category: [
-      { coding: [{ system: "http://terminology.hl7.org/CodeSystem/observation-category", code: "vital-signs" }] },
+      {
+        coding: [
+          { system: "http://terminology.hl7.org/CodeSystem/observation-category", code: "vital-signs" },
+        ],
+      },
     ],
     code: { coding: [{ system: LOINC, code: c.code, display: c.display }] },
     subject: { reference: `Patient/${patientPseudonym}` },

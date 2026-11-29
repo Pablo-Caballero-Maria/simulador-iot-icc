@@ -143,7 +143,10 @@ export class BeatFrontEnd implements FrontEnd {
   takeWindowSqi(): number {
     const n = Math.max(this.secondsInWindow, 1);
     const activity = this.activitySum / n;
-    const cleanSqi = Math.min(1, Math.max(0, 1 - 0.18 * Math.max(0, activity - 0.3) + this.rng.normal(0, 0.015)));
+    const cleanSqi = Math.min(
+      1,
+      Math.max(0, 1 - 0.18 * Math.max(0, activity - 0.3) + this.rng.normal(0, 0.015)),
+    );
     const noisyFraction = this.noisySeconds / n;
     let sqi = (1 - noisyFraction) * cleanSqi + noisyFraction * this.rng.uniform(0, 0.12);
     if (this.leadOffSeconds > 0) sqi = 0;

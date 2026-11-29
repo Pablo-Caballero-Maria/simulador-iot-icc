@@ -12,7 +12,9 @@ import { ServiceWorker } from "./ServiceWorker";
 /** Lo que se pide (simulaciones en un worker) no caduca: no se repite al volver a la pestaña. */
 export function makeQueryClient(): QueryClient {
   return new QueryClient({
-    defaultOptions: { queries: { staleTime: Infinity, refetchOnWindowFocus: false, refetchOnReconnect: false } },
+    defaultOptions: {
+      queries: { staleTime: Infinity, refetchOnWindowFocus: false, refetchOnReconnect: false },
+    },
   });
 }
 

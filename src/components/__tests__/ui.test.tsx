@@ -41,14 +41,17 @@ describe("EconomicsCalculator", () => {
     fireEvent.change(slider, { target: { value: "0.6" } });
     const row = screen.getByText("Recuperación de la inversión").closest("tr")!;
     expect(within(row).getAllByRole("cell")[2].textContent).toBe("14 meses");
-    expect(screen.getByRole("spinbutton", { name: "Hospitalizaciones por IC por paciente y año" })).toHaveValue(0.6);
+    expect(
+      screen.getByRole("spinbutton", { name: "Hospitalizaciones por IC por paciente y año" }),
+    ).toHaveValue(0.6);
   });
 
   it("acepta un valor exacto escrito, y explica el que no vale sin perder los resultados", async () => {
     render(<EconomicsCalculator />);
     const field = screen.getByRole("spinbutton", { name: "Precio del kit" });
     const payback = () =>
-      within(screen.getByText("Recuperación de la inversión").closest("tr")!).getAllByRole("cell")[2].textContent;
+      within(screen.getByText("Recuperación de la inversión").closest("tr")!).getAllByRole("cell")[2]
+        .textContent;
     const before = payback();
 
     fireEvent.change(field, { target: { value: "50" } });
@@ -139,7 +142,9 @@ describe("Consola clínica conectada a la simulación", () => {
     render(<ClinicalConsole />);
     fireEvent.click(screen.getByRole("button", { name: "Atender" }));
     await waitFor(() =>
-      expect(useSimStore.getState().details!.alerts.find((a) => a.code === "vt")!.ackBy).toBe("Usuario (consola)"),
+      expect(useSimStore.getState().details!.alerts.find((a) => a.code === "vt")!.ackBy).toBe(
+        "Usuario (consola)",
+      ),
     );
     expect(useSimStore.getState().details!.ambulance.phase).toBe("outbound");
   });

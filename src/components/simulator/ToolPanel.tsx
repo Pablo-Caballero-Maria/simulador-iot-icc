@@ -5,9 +5,19 @@
  * se abre bajo demanda, de una en una, para no saturar la pantalla.
  */
 import type { ComponentType, ReactNode } from "react";
-import { ChartColumn, CircleHelp, Mail, MessageSquareText, SlidersHorizontal, Stethoscope, X, Zap } from "lucide-react";
+import {
+  ChartColumn,
+  CircleHelp,
+  Mail,
+  MessageSquareText,
+  SlidersHorizontal,
+  Stethoscope,
+  X,
+  Zap,
+} from "lucide-react";
 import { type PanelId, useSimStore } from "@/lib/sim-store";
 import { cx } from "@/components/ui/primitives";
+import { SCROLL_THIN } from "@/components/ui/classes";
 import { NarrationFeed } from "@/components/panels/NarrationFeed";
 import { ParamsPanel } from "@/components/panels/ParamsPanel";
 import { ActionsPanel } from "@/components/panels/ActionsPanel";
@@ -148,7 +158,7 @@ export function ToolPanel() {
     <aside
       id="panel-lateral"
       aria-label={def.title}
-      className="animate-slide-in absolute inset-x-0 bottom-[58px] z-20 flex h-[62%] flex-col rounded-t-2xl border-t border-slate-200 bg-white shadow-2xl lg:static lg:h-auto lg:w-[400px] lg:shrink-0 lg:rounded-none lg:border-t-0 lg:border-l lg:shadow-none"
+      className="absolute inset-x-0 bottom-[58px] z-20 flex h-[62%] animate-slide-in flex-col rounded-t-2xl border-t border-slate-200 bg-white shadow-2xl lg:static lg:h-auto lg:w-[400px] lg:shrink-0 lg:rounded-none lg:border-t-0 lg:border-l lg:shadow-none"
     >
       <header className="flex items-start gap-3 border-b border-slate-100 px-4 py-3">
         <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-cyan-50 text-cyan-800">
@@ -169,7 +179,7 @@ export function ToolPanel() {
       </header>
       {/* Al cambiar de herramienta, su contenido entra con un fundido. */}
       <AnimatePresence mode="wait" initial={false}>
-        <m.div key={def.id} {...rise} className="scroll-thin min-h-0 flex-1 overflow-y-auto p-4">
+        <m.div key={def.id} {...rise} className={cx(SCROLL_THIN, "min-h-0 flex-1 overflow-y-auto p-4")}>
           {def.render()}
         </m.div>
       </AnimatePresence>

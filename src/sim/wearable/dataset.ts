@@ -9,7 +9,13 @@
  */
 import { Rng } from "../core/rng";
 import { ECG_FS, type EcgContext } from "../physiology/ecg";
-import { BeatGenerator, type Beat, type HeartState, type Rhythm, type SignalCondition } from "../physiology/rhythm";
+import {
+  BeatGenerator,
+  type Beat,
+  type HeartState,
+  type Rhythm,
+  type SignalCondition,
+} from "../physiology/rhythm";
 import { RHYTHM_CLASSES, type RhythmClass } from "./classes";
 import { WINDOW_SECONDS } from "./features";
 import { BeatFrontEnd, SignalFrontEnd, WindowAnalyzer, type FrontEnd } from "./frontend";
@@ -38,7 +44,12 @@ function sampleEpisode(cls: RhythmClass, rng: Rng): EpisodeSpec {
     case "vt":
       return { rhythm: "vt", hr: rng.uniform(125, 230), condition: "clean", activity: rng.uniform(0, 0.3) };
     case "ectopy":
-      return { rhythm: "ectopy", hr: rng.uniform(55, 100), condition: "clean", activity: rng.uniform(0, 0.5) };
+      return {
+        rhythm: "ectopy",
+        hr: rng.uniform(55, 100),
+        condition: "clean",
+        activity: rng.uniform(0, 0.5),
+      };
     case "noise":
       return {
         rhythm: rng.chance(0.7) ? "sinus" : "af",
@@ -60,7 +71,8 @@ function simulateEpisode(
   windows: number,
 ): { features: number[]; ventricularBeats: number }[] {
   const gen = new BeatGenerator(rng.fork("beats"), -1);
-  const fe: FrontEnd = path === "signal" ? new SignalFrontEnd(rng.fork("sig"), 0) : new BeatFrontEnd(rng.fork("beat"));
+  const fe: FrontEnd =
+    path === "signal" ? new SignalFrontEnd(rng.fork("sig"), 0) : new BeatFrontEnd(rng.fork("beat"));
   const analyzer = new WindowAnalyzer(fe);
   const respRate = rng.uniform(10, 24);
   const state = (): HeartState => ({ rhythm: spec.rhythm, hr: spec.hr, episodeEnd: 1e9, respRate });

@@ -52,7 +52,10 @@ export function CellTower() {
           <meshStandardMaterial color="#64748b" wireframe />
         </mesh>
         {[0, 1, 2].map((i) => (
-          <mesh key={i} position={[Math.cos((i * 2 * Math.PI) / 3) * 0.6, 19.5, Math.sin((i * 2 * Math.PI) / 3) * 0.6]}>
+          <mesh
+            key={i}
+            position={[Math.cos((i * 2 * Math.PI) / 3) * 0.6, 19.5, Math.sin((i * 2 * Math.PI) / 3) * 0.6]}
+          >
             <boxGeometry args={[0.3, 1.6, 0.15]} />
             <meshStandardMaterial color="#e2e8f0" />
           </mesh>
@@ -134,15 +137,23 @@ export function CloudPlatform() {
 }
 
 /** Ventanas de una fachada de `width` × 3 plantas, como lista de posiciones. */
-function facade(width: number, columns: number, at: (offset: number, y: number) => [number, number, number], rotY = 0) {
+function facade(
+  width: number,
+  columns: number,
+  at: (offset: number, y: number) => [number, number, number],
+  rotY = 0,
+) {
   const windows: { p: [number, number, number]; rotY: number }[] = [];
   for (const y of [1.6, 3.6, 5.6])
-    for (let i = 0; i < columns; i++) windows.push({ p: at(-width / 2 + (width * (i + 0.5)) / columns, y), rotY });
+    for (let i = 0; i < columns; i++)
+      windows.push({ p: at(-width / 2 + (width * (i + 0.5)) / columns, y), rotY });
   return windows;
 }
 
 /** Plazas del aparcamiento, al oeste del hospital. */
-const PARKING_LINES = [21.5, 23.8, 26.1, 28.4].map((z) => ({ p: [32.8, 0.013, z] as [number, number, number] }));
+const PARKING_LINES = [21.5, 23.8, 26.1, 28.4].map((z) => ({
+  p: [32.8, 0.013, z] as [number, number, number],
+}));
 
 export function Hospital() {
   const [x, , z] = HOSPITAL_POS;
@@ -163,7 +174,9 @@ export function Hospital() {
         <Windows
           windows={[
             ...facade(10, 6, (o, y) => [o, y, 3.53]),
-            ...facade(10, 6, (o, y) => [o, y, -3.53]).filter(({ p }) => !(p[1] < 2 && Math.abs(p[0] - (40 - x)) < 1.6)),
+            ...facade(10, 6, (o, y) => [o, y, -3.53]).filter(
+              ({ p }) => !(p[1] < 2 && Math.abs(p[0] - (40 - x)) < 1.6),
+            ),
             ...facade(7, 4, (o, y) => [-5.03, y, o], Math.PI / 2),
             ...facade(7, 4, (o, y) => [5.03, y, o], Math.PI / 2),
           ]}
@@ -240,7 +253,8 @@ export function Ambulance() {
     const a = view.ambulance;
     const t = view.now;
     let f = 0;
-    if (a.phase === "outbound") f = Math.max(0, Math.min(1, (t - a.departAt) / Math.max(1, a.arriveAt - a.departAt)));
+    if (a.phase === "outbound")
+      f = Math.max(0, Math.min(1, (t - a.departAt) / Math.max(1, a.arriveAt - a.departAt)));
     else if (a.phase === "onsite") f = 1;
     else if (a.phase === "return")
       f = 1 - Math.max(0, Math.min(1, (t - a.leaveAt) / Math.max(1, a.backAt - a.leaveAt)));
@@ -248,7 +262,8 @@ export function Ambulance() {
     const ahead = pointAlong(AMBULANCE_ROUTE, Math.min(1, f + 0.01));
     group.current.position.set(p[0], 0, p[2]);
     if (f < 0.995)
-      group.current.rotation.y = Math.atan2(ahead[0] - p[0], ahead[2] - p[2]) + (a.phase === "return" ? Math.PI : 0);
+      group.current.rotation.y =
+        Math.atan2(ahead[0] - p[0], ahead[2] - p[2]) + (a.phase === "return" ? Math.PI : 0);
     const active = a.phase === "outbound" || a.phase === "onsite";
     beacon.current.emissive.set(Math.sin(clock.elapsedTime * 12) > 0 ? "#3b82f6" : "#ef4444");
     beacon.current.emissiveIntensity = active ? 2 : 0;

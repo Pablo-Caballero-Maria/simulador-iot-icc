@@ -11,7 +11,7 @@ import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import { daylight, simHour } from "@/lib/daylight";
 import { useSimStore } from "@/lib/sim-store";
 import { SCENE_COLORS } from "@/lib/theme";
-import { useTheme } from "@/lib/use-theme";
+import { useTheme } from "@/hooks/useTheme";
 import { Dispenser, Scale, Station } from "./Devices";
 import { House } from "./House";
 import { Ambulance, CellTower, CloudPlatform, Ground, Hospital } from "./Infrastructure";

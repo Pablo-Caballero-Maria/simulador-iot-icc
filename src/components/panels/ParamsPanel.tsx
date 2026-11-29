@@ -12,8 +12,8 @@ export function ParamsPanel() {
   return (
     <div className="space-y-2">
       <p className="pb-1 text-xs leading-relaxed text-slate-500">
-        Los valores por defecto son los del diseño de la memoria. Los marcados con ↺ reinician el escenario; el resto se
-        aplican en caliente.
+        Los valores por defecto son los del diseño de la memoria. Los marcados con ↺ reinician el escenario;
+        el resto se aplican en caliente.
       </p>
       {CONTROL_GROUPS.map((g, i) => (
         <Section
@@ -56,7 +56,10 @@ function Control({ control: c }: { control: ParamControl }) {
           ↺
         </span>
       ) : null}
-      <span className="ml-auto font-mono text-[10px] font-normal text-slate-400" title="Apartado de la memoria">
+      <span
+        className="ml-auto font-mono text-[10px] font-normal text-slate-400"
+        title="Apartado de la memoria"
+      >
         §{c.ref}
       </span>
     </label>
@@ -114,7 +117,7 @@ function Control({ control: c }: { control: ParamControl }) {
           step={c.step}
           value={num}
           onChange={(e) => void setParam(c.group, c.key, Number(e.target.value), restart)}
-          className="w-full"
+          className="w-full accent-accent"
         />
         <span className="w-20 text-right font-mono text-[11px] text-cyan-800 tabular-nums">
           {(num * scale).toLocaleString("es-ES", { maximumFractionDigits: 2 })} {c.unit}

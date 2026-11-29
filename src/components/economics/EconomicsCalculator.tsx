@@ -60,7 +60,10 @@ export function EconomicsCalculator() {
       optimista: evaluateEconomics({ ...inputs, ...delta.optimista }),
     };
   }, [inputs]);
-  const be = useMemo(() => ({ reduction: breakEvenReduction(inputs), risk: breakEvenRisk(inputs) }), [inputs]);
+  const be = useMemo(
+    () => ({ reduction: breakEvenReduction(inputs), risk: breakEvenRisk(inputs) }),
+    [inputs],
+  );
 
   const rows: [string, (r: ReturnType<typeof evaluateEconomics>) => string][] = [
     ["Hospitalizaciones evitadas al año", (r) => formatNumber(r.avoided, 1)],
@@ -180,7 +183,11 @@ export function EconomicsCalculator() {
                 color: "#e11d48",
                 points: scenarios.pesimista.cashflow.map((y, i) => ({ x: i + 1, y })),
               },
-              { label: "Base", color: "#0891b2", points: scenarios.base.cashflow.map((y, i) => ({ x: i + 1, y })) },
+              {
+                label: "Base",
+                color: "#0891b2",
+                points: scenarios.base.cashflow.map((y, i) => ({ x: i + 1, y })),
+              },
               {
                 label: "Optimista",
                 color: "#059669",
@@ -192,21 +199,22 @@ export function EconomicsCalculator() {
 
         <div className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-[13px] leading-relaxed text-slate-800">
           <p>
-            Para recuperar la inversión en tres años con estos supuestos hace falta reducir las hospitalizaciones al
-            menos un <strong className="text-amber-800">{formatPct(be.reduction, 1)}</strong>, o bien seleccionar
+            Para recuperar la inversión en tres años con estos supuestos hace falta reducir las
+            hospitalizaciones al menos un{" "}
+            <strong className="text-amber-800">{formatPct(be.reduction, 1)}</strong>, o bien seleccionar
             pacientes con al menos <strong className="text-amber-800">{formatNumber(be.risk, 2)}</strong>{" "}
-            hospitalizaciones por IC al año (con la reducción del escenario base). Con los datos españoles verificados,
-            el sistema solo se autofinancia en tres años si se dirige a los pacientes de mayor riesgo o si se reduce el
-            coste de personal.
+            hospitalizaciones por IC al año (con la reducción del escenario base). Con los datos españoles
+            verificados, el sistema solo se autofinancia en tres años si se dirige a los pacientes de mayor
+            riesgo o si se reduce el coste de personal.
           </p>
         </div>
 
         <p className="text-[11px] leading-relaxed text-slate-500">
-          Ahorro anual A = N<sub>ev</sub>·C<sub>ingreso</sub> + N<sub>HaD</sub>·(C<sub>ingreso</sub> − C<sub>HaD</sub>);
-          recuperación = CAPEX / (A − OPEX); ROI<sub>3</sub> = 3A / (CAPEX + 3·OPEX) − 1. Fuentes: RECALCAR 2011-2020
-          (Rev Esp Cardiol 2023), revisión de la carga de la IC en España (congreso SEC 2025), registro EAHFE
-          (Emergencias 2023;35:176-184). Perspectiva del hospital, 500 pacientes durante 12 meses, kits reutilizados en
-          tres cohortes.
+          Ahorro anual A = N<sub>ev</sub>·C<sub>ingreso</sub> + N<sub>HaD</sub>·(C<sub>ingreso</sub> − C
+          <sub>HaD</sub>); recuperación = CAPEX / (A − OPEX); ROI<sub>3</sub> = 3A / (CAPEX + 3·OPEX) − 1.
+          Fuentes: RECALCAR 2011-2020 (Rev Esp Cardiol 2023), revisión de la carga de la IC en España
+          (congreso SEC 2025), registro EAHFE (Emergencias 2023;35:176-184). Perspectiva del hospital, 500
+          pacientes durante 12 meses, kits reutilizados en tres cohortes.
         </p>
       </section>
     </div>
@@ -248,7 +256,7 @@ function AssumptionInput({ field, value, shown, error, register, setValue }: Ass
           onChange={(event) =>
             setValue(field.name, Number(event.target.value), { shouldDirty: true, shouldValidate: true })
           }
-          className="min-w-0 flex-1"
+          className="min-w-0 flex-1 accent-accent"
         />
         <input
           id={id}

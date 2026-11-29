@@ -1,10 +1,13 @@
 import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
+import prettier from "eslint-config-prettier/flat";
 
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
+  // El formato es cosa de Prettier: fuera las reglas de ESLint que chocarían con él.
+  prettier,
   {
     // zod se importa de src/lib/zod.ts, que lo configura para no probar eval (el CSP lo prohíbe).
     ignores: ["src/lib/zod.ts"],

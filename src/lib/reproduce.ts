@@ -14,7 +14,8 @@ import { type WorkerRequest, normalWeekRunSchema } from "./reproduce-messages";
 export const FIRST_NEW_SEED = 6;
 
 /** Lo que se necesita de un worker: hablarle, cerrarlo y enterarse de si falla al arrancar. */
-export type WorkerLike = Endpoint & Pick<Worker, "terminate"> & { onerror: ((event: ErrorEvent) => void) | null };
+export type WorkerLike = Endpoint &
+  Pick<Worker, "terminate"> & { onerror: ((event: ErrorEvent) => void) | null };
 
 export interface RunOptions {
   signal?: AbortSignal;
@@ -53,7 +54,9 @@ export function runInWorker(
         (run) => {
           const checked = normalWeekRunSchema.safeParse(run);
           settle(() =>
-            checked.success ? resolve(checked.data) : reject(new Error("El worker devolvió un resultado inesperado.")),
+            checked.success
+              ? resolve(checked.data)
+              : reject(new Error("El worker devolvió un resultado inesperado.")),
           );
         },
         (error: unknown) => settle(() => reject(asError(error))),

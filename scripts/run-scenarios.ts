@@ -155,7 +155,9 @@ log(`TV con NB-IoT: ${JSON.stringify(results.vtNbIot)}`);
     detectS: { mediana: r(percentile(af, 50), 0), max: r(Math.max(...af), 0) },
     consoleS: { mediana: r(percentile(afConsole, 50), 0) },
   };
-  results.pause = { localAlarmFromOnsetS: { mediana: r(percentile(pause, 50), 1), max: r(Math.max(...pause), 1) } };
+  results.pause = {
+    localAlarmFromOnsetS: { mediana: r(percentile(pause, 50), 1), max: r(Math.max(...pause), 1) },
+  };
   log(`FA: ${JSON.stringify(results.af)} · Pausa: ${JSON.stringify(results.pause)}`);
 }
 
@@ -260,7 +262,8 @@ log(`TV con NB-IoT: ${JSON.stringify(results.vtNbIot)}`);
   for (let h = 0; h < 12 * 24 && !sim.wearable.off; h++) {
     sim.advance(HOUR);
     for (const lvl of [20, 10, 5])
-      if (marks[lvl] === undefined && sim.wearable.battery.socPct <= lvl) marks[lvl] = (sim.now - start) / DAY;
+      if (marks[lvl] === undefined && sim.wearable.battery.socPct <= lvl)
+        marks[lvl] = (sim.now - start) / DAY;
   }
   results.battery = Object.fromEntries(Object.entries(marks).map(([k, v]) => [`${k}%`, r(v, 1)]));
   log(`Batería: ${JSON.stringify(results.battery)}`);

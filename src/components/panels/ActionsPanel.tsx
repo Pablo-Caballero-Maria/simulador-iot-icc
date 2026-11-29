@@ -121,7 +121,15 @@ export function ActionsPanel() {
   );
 }
 
-function Group({ title, children, defaultOpen }: { title: string; children: ReactNode; defaultOpen?: boolean }) {
+function Group({
+  title,
+  children,
+  defaultOpen,
+}: {
+  title: string;
+  children: ReactNode;
+  defaultOpen?: boolean;
+}) {
   return (
     <Section title={title} collapsible defaultOpen={defaultOpen}>
       <ul className="-mx-1 space-y-0.5">{children}</ul>

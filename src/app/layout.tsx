@@ -27,14 +27,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     // El script del tema pone data-theme antes de que React hidrate: de ahí suppressHydrationWarning.
     <html
       lang="es"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full bg-slate-50 antialiased scheme-light dark:scheme-dark`}
       suppressHydrationWarning
     >
       <head>
         {/* Un <script> normal, no next/script: tiene que ejecutarse antes de pintar. */}
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
-      <body className="flex min-h-full flex-col bg-slate-50 font-sans text-slate-900">
+      <body
+        className={
+          // Con movimiento reducido, las animaciones y transiciones terminan al instante.
+          "flex min-h-full flex-col bg-slate-50 font-sans text-slate-900 " +
+          "motion-reduce:**:[transition-duration:0.01ms]! motion-reduce:**:[animation-duration:0.01ms]!"
+        }
+      >
         <Providers>{children}</Providers>
         <VercelTelemetry />
       </body>

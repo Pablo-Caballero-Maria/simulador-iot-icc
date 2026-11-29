@@ -37,10 +37,28 @@ export const ROOMS: Record<RoomId, Room> = {
     extraLossDb: 0,
     indoor: true,
   },
-  pasillo: { id: "pasillo", name: "Pasillo", x0: -0.5, x1: 2.5, z0: 0, z1: 4.5, extraLossDb: 0, indoor: true },
+  pasillo: {
+    id: "pasillo",
+    name: "Pasillo",
+    x0: -0.5,
+    x1: 2.5,
+    z0: 0,
+    z1: 4.5,
+    extraLossDb: 0,
+    indoor: true,
+  },
   bano: { id: "bano", name: "Baño", x0: 2.5, x1: 6, z0: 0, z1: 4.5, extraLossDb: 0, indoor: true },
   jardin: { id: "jardin", name: "Jardín", x0: -6, x1: 6, z0: 4.5, z1: 10, extraLossDb: 0, indoor: false },
-  calle: { id: "calle", name: "Paseo por el barrio", x0: 14, x1: 40, z0: 8, z1: 22, extraLossDb: 25, indoor: false },
+  calle: {
+    id: "calle",
+    name: "Paseo por el barrio",
+    x0: 14,
+    x1: 40,
+    z0: 8,
+    z1: 22,
+    extraLossDb: 25,
+    indoor: false,
+  },
 };
 
 /** Puertas: unen dos estancias y sirven de punto de paso en los recorridos. */

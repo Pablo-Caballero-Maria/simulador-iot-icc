@@ -47,7 +47,11 @@ export function nodePosition(node: Exclude<NodeId, "wearable" | "ambulance">): V
  */
 export function packetPath(link: LinkId, from: NodeId, to: NodeId, wearable: V3): V3[] {
   const pos = (n: NodeId): V3 =>
-    n === "wearable" ? wearable : n === "ambulance" ? AMBULANCE_ROUTE[AMBULANCE_ROUTE.length - 1] : nodePosition(n);
+    n === "wearable"
+      ? wearable
+      : n === "ambulance"
+        ? AMBULANCE_ROUTE[AMBULANCE_ROUTE.length - 1]
+        : nodePosition(n);
   switch (link) {
     case "lte-m":
     case "nb-iot":
@@ -65,7 +69,11 @@ export function pointAlong(path: V3[], f: number): V3 {
   const lengths: number[] = [];
   let total = 0;
   for (let i = 1; i < path.length; i++) {
-    const d = Math.hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1], path[i][2] - path[i - 1][2]);
+    const d = Math.hypot(
+      path[i][0] - path[i - 1][0],
+      path[i][1] - path[i - 1][1],
+      path[i][2] - path[i - 1][2],
+    );
     lengths.push(d);
     total += d;
   }

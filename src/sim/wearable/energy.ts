@@ -68,7 +68,11 @@ const CODED_BYTE_FACTOR = 8;
 const CODED_EVENT_FACTOR = 2.5;
 
 /** Corriente de mantenimiento de la radio según el intervalo y la latencia de periférico. */
-export function radioKeepAliveCurrent(connIntervalS: number, peripheralLatency: number, coded: boolean): number {
+export function radioKeepAliveCurrent(
+  connIntervalS: number,
+  peripheralLatency: number,
+  coded: boolean,
+): number {
   const wakeInterval = connIntervalS * (1 + peripheralLatency);
   return RADIO_KEEPALIVE_REF * (5 / wakeInterval) * (coded ? CODED_EVENT_FACTOR : 1);
 }

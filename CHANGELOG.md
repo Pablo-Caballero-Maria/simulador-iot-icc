@@ -15,6 +15,12 @@ repositorio.
   comandos.
 - **La «semana normal»** de «Cómo funciona» usa Comlink en lugar de mensajes escritos a mano.
 - Las explicaciones y el registro de mensajes se actualizan unas ocho veces por segundo, con los paneles.
+- **Solo Tailwind**: `globals.css` guarda únicamente su configuración (las animaciones de entrada pasan a su tema) y
+  lo demás son clases en cada elemento: el fondo, el esquema de color y el movimiento reducido en `<html>` y
+  `<body>`, el color de acento en los deslizadores, y la barra de desplazamiento fina y el `<summary>` sin triángulo
+  en `src/components/ui/classes.ts`. Los hooks pasan a `src/hooks/` (`useDismiss.ts`, `useTheme.ts`).
+- Las herramientas, como en el resto de mis webs: TypeScript 6, ESLint 10 con `eslint-config-prettier`, Prettier a
+  110 columnas, `reactStrictMode`, Tailwind 4.3.5, React 19.3.1 y Node.js 24.
 
 ### Corregido
 

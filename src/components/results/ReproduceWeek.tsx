@@ -28,7 +28,8 @@ interface ReproduceWeekProps {
   createWorker?: RunOptions["createWorker"];
 }
 
-const n = (v: number, d = 1) => v.toLocaleString("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d });
+const n = (v: number, d = 1) =>
+  v.toLocaleString("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d });
 
 const COLUMNS = ["Autonomía", "WAN", "BLE", "Acierto de la red", "Falsas alertas"] as const;
 
@@ -62,8 +63,8 @@ export function ReproduceWeek({ published, createWorker }: ReproduceWeekProps) {
         <div>
           <h3 className="text-sm font-semibold text-slate-900">Compruébalo en tu navegador</h3>
           <p className="text-[12px] text-slate-500">
-            Simula una semana normal con una semilla nueva, aquí mismo y en segundo plano. Cada semilla es otra semana
-            distinta: las cifras deben quedar cerca de la media de la memoria.
+            Simula una semana normal con una semilla nueva, aquí mismo y en segundo plano. Cada semilla es
+            otra semana distinta: las cifras deben quedar cerca de la media de la memoria.
           </p>
         </div>
         <Button onClick={() => setSeeds((list) => [...list, nextSeed])} disabled={running}>

@@ -32,13 +32,29 @@ export function Box({
   return (
     <mesh position={p} rotation-y={rotY} castShadow={shadow} receiveShadow>
       <boxGeometry args={s} />
-      <meshStandardMaterial color={c} emissive={emissive ?? "#000000"} emissiveIntensity={emissive ? 0.4 : 0} />
+      <meshStandardMaterial
+        color={c}
+        emissive={emissive ?? "#000000"}
+        emissiveIntensity={emissive ? 0.4 : 0}
+      />
     </mesh>
   );
 }
 
 /** Un cilindro vertical (patas, troncos, postes). */
-export function Post({ p, r, h, c, segments = 8 }: { p: V3; r: number; h: number; c: string; segments?: number }) {
+export function Post({
+  p,
+  r,
+  h,
+  c,
+  segments = 8,
+}: {
+  p: V3;
+  r: number;
+  h: number;
+  c: string;
+  segments?: number;
+}) {
   return (
     <mesh position={[p[0], p[1] + h / 2, p[2]]} castShadow>
       <cylinderGeometry args={[r, r, h, segments]} />
@@ -233,7 +249,14 @@ export function Car({ p, rotY = 0, color }: { p: V3; rotY?: number; color: strin
       ))}
       {/* Faros */}
       {[-0.55, 0.55].map((x) => (
-        <Box key={x} p={[x, 0.55, 1.81]} s={[0.32, 0.14, 0.02]} c="#fef9c3" emissive="#fef08a" shadow={false} />
+        <Box
+          key={x}
+          p={[x, 0.55, 1.81]}
+          s={[0.32, 0.14, 0.02]}
+          c="#fef9c3"
+          emissive="#fef08a"
+          shadow={false}
+        />
       ))}
     </group>
   );
@@ -253,7 +276,17 @@ export function RoadMarks({ marks, size }: { marks: { p: V3; rotY?: number }[]; 
 }
 
 /** Una valla de tablas entre dos puntos del suelo (a lo largo de x o de z). */
-export function Fence({ from, to, h = 0.9, color = "#d6c3a5" }: { from: V3; to: V3; h?: number; color?: string }) {
+export function Fence({
+  from,
+  to,
+  h = 0.9,
+  color = "#d6c3a5",
+}: {
+  from: V3;
+  to: V3;
+  h?: number;
+  color?: string;
+}) {
   const dx = to[0] - from[0];
   const dz = to[2] - from[2];
   const length = Math.hypot(dx, dz);
@@ -265,7 +298,10 @@ export function Fence({ from, to, h = 0.9, color = "#d6c3a5" }: { from: V3; to: 
         <boxGeometry args={[0.1, h, 0.1]} />
         <meshStandardMaterial color={color} />
         {Array.from({ length: posts }, (_, i) => (
-          <Instance key={i} position={[from[0] + (dx * i) / (posts - 1), h / 2, from[2] + (dz * i) / (posts - 1)]} />
+          <Instance
+            key={i}
+            position={[from[0] + (dx * i) / (posts - 1), h / 2, from[2] + (dz * i) / (posts - 1)]}
+          />
         ))}
       </Instances>
       {[0.3, 0.7].map((k) => (
@@ -297,7 +333,13 @@ export function Windows({
   return (
     <Instances limit={windows.length}>
       <boxGeometry args={[size[0], size[1], 0.05]} />
-      <meshStandardMaterial color={color} emissive="#60a5fa" emissiveIntensity={0.12} metalness={0.2} roughness={0.3} />
+      <meshStandardMaterial
+        color={color}
+        emissive="#60a5fa"
+        emissiveIntensity={0.12}
+        metalness={0.2}
+        roughness={0.3}
+      />
       {windows.map(({ p, rotY = 0 }, i) => (
         <Instance key={i} position={p} rotation-y={rotY} />
       ))}

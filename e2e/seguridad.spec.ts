@@ -42,6 +42,8 @@ test.describe("el CSP", () => {
           document.head.append(script);
         }),
     );
-    expect(violations).toEqual([{ directive: "script-src-elem", blocked: "https://example.org/malicioso.js" }]);
+    expect(violations).toEqual([
+      { directive: "script-src-elem", blocked: "https://example.org/malicioso.js" },
+    ]);
   });
 });

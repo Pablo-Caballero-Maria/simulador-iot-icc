@@ -114,7 +114,9 @@ function AlertCard({ alert: a, manual, onAck }: { alert: AlertRecord; manual: bo
           ))}
       </ol>
       {a.escalations.length ? (
-        <div className="mt-1 text-[10px] text-rose-700">Escalada a: {a.escalations.map((e) => e.to).join(" → ")}</div>
+        <div className="mt-1 text-[10px] text-rose-700">
+          Escalada a: {a.escalations.map((e) => e.to).join(" → ")}
+        </div>
       ) : null}
       {a.outcome ? <div className="mt-1 text-[11px] text-emerald-700">{a.outcome}</div> : null}
       {manual && a.status === "open" ? (
@@ -126,7 +128,15 @@ function AlertCard({ alert: a, manual, onAck }: { alert: AlertRecord; manual: bo
   );
 }
 
-function OrderCard({ order: o, onSign, onReject }: { order: DoseOrder; onSign: () => void; onReject: () => void }) {
+function OrderCard({
+  order: o,
+  onSign,
+  onReject,
+}: {
+  order: DoseOrder;
+  onSign: () => void;
+  onReject: () => void;
+}) {
   const tone =
     o.status === "rechazada" || o.status === "bloqueada"
       ? "border-rose-300"
@@ -148,7 +158,9 @@ function OrderCard({ order: o, onSign, onReject }: { order: DoseOrder; onSign: (
         <p className="mt-1 text-[11px] text-rose-700">Rechazada por el dispensador: {o.rejectReason}</p>
       ) : null}
       {o.signature && !o.forged ? (
-        <p className="mt-1 truncate font-mono text-[10px] text-violet-700">Firma ECDSA {o.signature.slice(0, 40)}…</p>
+        <p className="mt-1 truncate font-mono text-[10px] text-violet-700">
+          Firma ECDSA {o.signature.slice(0, 40)}…
+        </p>
       ) : null}
       {o.status === "propuesta" ? (
         <div className="mt-2 flex gap-2">

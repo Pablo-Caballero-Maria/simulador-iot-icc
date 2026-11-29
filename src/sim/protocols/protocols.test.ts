@@ -3,7 +3,13 @@ import { encodeCbor, cborDiagnostic } from "./cbor";
 import { encodeSenmlCbor, senmlToJson, type SenmlRecord } from "./senml";
 import { encodePublish, encodeVarInt, connectSize } from "./mqtt";
 import { observation } from "./fhir";
-import { TCP_IP_HEADER, TLS_RECORD_OVERHEAD, keepAliveCost, publishQos1Cost, tlsTcpBytes } from "../network/transport";
+import {
+  TCP_IP_HEADER,
+  TLS_RECORD_OVERHEAD,
+  keepAliveCost,
+  publishQos1Cost,
+  tlsTcpBytes,
+} from "../network/transport";
 
 const hex = (b: Uint8Array) => Array.from(b, (x) => x.toString(16).padStart(2, "0")).join("");
 

@@ -3,7 +3,14 @@
  * TCP/IPv4. Es lo que factura el operador y lo que separa la carga útil
  * (los datos) de lo que realmente se transmite.
  */
-import { CONNACK_SIZE, PING_SIZE, PUBACK_SIZE, SUBACK_SIZE, connectSize, subscribeSize } from "../protocols/mqtt";
+import {
+  CONNACK_SIZE,
+  PING_SIZE,
+  PUBACK_SIZE,
+  SUBACK_SIZE,
+  connectSize,
+  subscribeSize,
+} from "../protocols/mqtt";
 
 /** Cabecera de registro TLS (5) + tipo de contenido interno (1) + etiqueta AEAD (16). */
 export const TLS_RECORD_OVERHEAD = 22;
@@ -67,7 +74,10 @@ export function sessionSetupCost(clientId: string): WireCost {
   const mqttUp = connectSize(clientId, `tf/${clientId}/estado`, 9) + subscribeSize(`tf/${clientId}/cmd/#`);
   const mqttDown = CONNACK_SIZE + SUBACK_SIZE;
   const up =
-    tlsTcpBytes(clientFlight + mqttUp).wire + (clientHello + TCP_IP_HEADER) + tcpHandshakeUp + 2 * TCP_IP_HEADER;
+    tlsTcpBytes(clientFlight + mqttUp).wire +
+    (clientHello + TCP_IP_HEADER) +
+    tcpHandshakeUp +
+    2 * TCP_IP_HEADER;
   const down = tlsTcpBytes(serverFlight + mqttDown).wire + tcpHandshakeDown + TCP_IP_HEADER;
   return { up, down, segments: 4 };
 }

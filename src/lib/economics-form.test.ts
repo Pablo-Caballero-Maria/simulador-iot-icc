@@ -30,13 +30,17 @@ describe("supuestos de la calculadora", () => {
   });
 
   it("rechazan lo que está fuera de rango o no es un número, con el rango en español", () => {
-    const result = assumptionsSchema.safeParse({ ...ASSUMPTION_DEFAULTS, kitPrice: 99, hadSharePct: Number.NaN });
+    const result = assumptionsSchema.safeParse({
+      ...ASSUMPTION_DEFAULTS,
+      kitPrice: 99,
+      hadSharePct: Number.NaN,
+    });
     expect(result.success).toBe(false);
     const messages = Object.fromEntries(result.error!.issues.map((issue) => [issue.path[0], issue.message]));
     expect(messages).toEqual({ kitPrice: "Entre 300 y 1500.", hadSharePct: "Escribe un número." });
     expect(
-      assumptionsSchema.safeParse({ ...ASSUMPTION_DEFAULTS, hospitalizationsPerPatientYear: 1.3 }).error!.issues[0]!
-        .message,
+      assumptionsSchema.safeParse({ ...ASSUMPTION_DEFAULTS, hospitalizationsPerPatientYear: 1.3 }).error!
+        .issues[0]!.message,
     ).toBe("Entre 0,1 y 1,2.");
   });
 

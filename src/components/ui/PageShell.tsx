@@ -7,7 +7,15 @@ import { ThemeToggle } from "./ThemeToggle";
 
 const NAV_LINK = "rounded-lg px-2 py-1.5 transition-colors hover:bg-slate-100 hover:text-slate-900";
 
-export function PageShell({ title, intro, children }: { title: string; intro: ReactNode; children: ReactNode }) {
+export function PageShell({
+  title,
+  intro,
+  children,
+}: {
+  title: string;
+  intro: ReactNode;
+  children: ReactNode;
+}) {
   return (
     <div className="min-h-dvh bg-slate-50">
       <header className="border-b border-slate-200 bg-white">

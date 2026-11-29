@@ -13,7 +13,8 @@ export const metadata: Metadata = {
     "Qué se simula, con qué modelos y qué resultados da la simulación del sistema IoT para insuficiencia cardíaca.",
 };
 
-const n = (v: number, d = 1) => v.toLocaleString("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d });
+const n = (v: number, d = 1) =>
+  v.toLocaleString("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d });
 
 const PIPELINE: { level: IotLevel; where: string; what: string; out: string }[] = [
   {
@@ -74,30 +75,31 @@ export default function ComoFuncionaPage() {
       intro={
         <>
           <p>
-            La web no reproduce una animación grabada: ejecuta un modelo del sistema completo descrito en la memoria,
-            desde el corazón del paciente hasta la consola del hospital. Cada mensaje que se ve en 3D lleva bytes reales
-            codificados con el protocolo correspondiente, y cada retardo sale del modelo de su tramo.
+            La web no reproduce una animación grabada: ejecuta un modelo del sistema completo descrito en la
+            memoria, desde el corazón del paciente hasta la consola del hospital. Cada mensaje que se ve en 3D
+            lleva bytes reales codificados con el protocolo correspondiente, y cada retardo sale del modelo de
+            su tramo.
           </p>
           <p className="mt-2">
             El motor está escrito en TypeScript sin dependencias de la interfaz (
-            <code className="text-cyan-800">src/sim</code>), de modo que los tests y el script de resultados lo ejecutan
-            igual que el navegador.
+            <code className="text-cyan-800">src/sim</code>), de modo que los tests y el script de resultados
+            lo ejecutan igual que el navegador.
           </p>
         </>
       }
     >
       <Section title="Un simulador de eventos discretos">
         <p>
-          El tiempo avanza de evento en evento (un latido, el fin de una ventana, la llegada de un paquete, una toma
-          programada…) con una cola de prioridad. Cada segundo se actualiza el mundo físico (posición del paciente,
-          enlace BLE) y el wearable procesa el bloque de ECG de ese segundo. Toda la aleatoriedad sale de un generador
-          con semilla: la misma semilla da exactamente el mismo resultado.
+          El tiempo avanza de evento en evento (un latido, el fin de una ventana, la llegada de un paquete,
+          una toma programada…) con una cola de prioridad. Cada segundo se actualiza el mundo físico (posición
+          del paciente, enlace BLE) y el wearable procesa el bloque de ECG de ese segundo. Toda la
+          aleatoriedad sale de un generador con semilla: la misma semilla da exactamente el mismo resultado.
         </p>
         <p>
-          El ECG tiene dos resoluciones. Hasta 120× el tiempo real se sintetiza la señal a 256 Hz y se procesa muestra a
-          muestra, como en el firmware. A más velocidad se trabaja latido a latido con un modelo del detector calibrado
-          con la ruta de señal; así se simulan diez días de descompensación en un minuto. La red neuronal es la misma en
-          los dos casos.
+          El ECG tiene dos resoluciones. Hasta 120× el tiempo real se sintetiza la señal a 256 Hz y se procesa
+          muestra a muestra, como en el firmware. A más velocidad se trabaja latido a latido con un modelo del
+          detector calibrado con la ruta de señal; así se simulan diez días de descompensación en un minuto.
+          La red neuronal es la misma en los dos casos.
         </p>
       </Section>
 
@@ -118,15 +120,16 @@ export default function ComoFuncionaPage() {
 
       <Section title="La red neuronal del wearable">
         <p>
-          Es una red densa de {r.classifier.parameters} parámetros (10 rasgos → 16 neuronas ReLU → 5 clases) que ocupa{" "}
-          {r.classifier.weightBytes} bytes. Se entrena con{" "}
+          Es una red densa de {r.classifier.parameters} parámetros (10 rasgos → 16 neuronas ReLU → 5 clases)
+          que ocupa {r.classifier.weightBytes} bytes. Se entrena con{" "}
           <code className="text-cyan-800">npm run train:classifier</code> sobre{" "}
-          {r.classifier.trainWindows.toLocaleString("es-ES")} ventanas sintéticas generadas con la propia cadena de
-          procesado y se cuantiza a INT8 tras el entrenamiento. En {r.classifier.testWindows.toLocaleString("es-ES")}{" "}
-          ventanas de prueba independientes acierta el {n(r.classifier.accuracyInt8 * 100, 1)} % en INT8 (
-          {n(r.classifier.accuracyFloat * 100, 1)} % en coma flotante); dentro de la simulación, el{" "}
-          {n(r.normalWeek.accuracyPct, 1)} % de las ventanas de una semana normal. Los datos son sintéticos: en el
-          producto se entrenaría con PhysioNet y registros del propio parche.
+          {r.classifier.trainWindows.toLocaleString("es-ES")} ventanas sintéticas generadas con la propia
+          cadena de procesado y se cuantiza a INT8 tras el entrenamiento. En{" "}
+          {r.classifier.testWindows.toLocaleString("es-ES")} ventanas de prueba independientes acierta el{" "}
+          {n(r.classifier.accuracyInt8 * 100, 1)} % en INT8 ({n(r.classifier.accuracyFloat * 100, 1)} % en
+          coma flotante); dentro de la simulación, el {n(r.normalWeek.accuracyPct, 1)} % de las ventanas de
+          una semana normal. Los datos son sintéticos: en el producto se entrenaría con PhysioNet y registros
+          del propio parche.
         </p>
       </Section>
 
@@ -185,25 +188,28 @@ export default function ComoFuncionaPage() {
           </table>
         </div>
         <p className="text-[12px] text-slate-500">
-          Generado con <code>npm run results</code> ({r.generatedAt}): diez semillas por escenario. Detalle en el
-          apartado 7 de la memoria.
+          Generado con <code>npm run results</code> ({r.generatedAt}): diez semillas por escenario. Detalle en
+          el apartado 7 de la memoria.
         </p>
         <ReproduceWeek published={r.normalWeek} />
       </Section>
 
       <Section title="Límites del modelo">
         <ul className="list-disc space-y-1 pl-5">
-          <li>El ECG, la congestión y las respuestas del personal son modelos sintéticos, no datos de pacientes.</li>
           <li>
-            Los retardos de la red móvil siguen distribuciones típicas por tecnología y cobertura, no medidas de un
-            operador concreto.
+            El ECG, la congestión y las respuestas del personal son modelos sintéticos, no datos de pacientes.
           </li>
           <li>
-            Las corrientes del wearable son las estimadas en la memoria (Tabla 6); habrá que medirlas en el prototipo.
+            Los retardos de la red móvil siguen distribuciones típicas por tecnología y cobertura, no medidas
+            de un operador concreto.
           </li>
           <li>
-            La plataforma se modela por su comportamiento (ingesta, alertas, firma), no como un despliegue real de
-            servicios.
+            Las corrientes del wearable son las estimadas en la memoria (Tabla 6); habrá que medirlas en el
+            prototipo.
+          </li>
+          <li>
+            La plataforma se modela por su comportamiento (ingesta, alertas, firma), no como un despliegue
+            real de servicios.
           </li>
         </ul>
         <p>

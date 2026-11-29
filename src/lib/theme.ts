@@ -28,7 +28,8 @@ export const CANVAS_COLORS: Record<Theme, { paper: string; grid: string; ink: st
 export const isTheme = (value: unknown): value is Theme => value === "light" || value === "dark";
 
 /** El tema en vigor: la elección guardada, o el claro. */
-export const resolveTheme = (stored: string | null | undefined): Theme => (isTheme(stored) ? stored : DEFAULT_THEME);
+export const resolveTheme = (stored: string | null | undefined): Theme =>
+  isTheme(stored) ? stored : DEFAULT_THEME;
 
 export const oppositeTheme = (theme: Theme): Theme => (theme === "dark" ? "light" : "dark");
 
@@ -51,7 +52,8 @@ export function storeTheme(storage: Pick<Storage, "setItem"> | undefined, theme:
 }
 
 /** El tema que muestra la página ahora mismo. */
-export const currentTheme = (doc: Document = document): Theme => resolveTheme(doc.documentElement.dataset.theme);
+export const currentTheme = (doc: Document = document): Theme =>
+  resolveTheme(doc.documentElement.dataset.theme);
 
 /** Aplica un tema: <html data-theme> y el color del navegador (la barra de direcciones del móvil). */
 export function applyTheme(theme: Theme, doc: Document = document): void {

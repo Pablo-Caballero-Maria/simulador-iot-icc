@@ -24,7 +24,15 @@ export function deriveKeyPair(label: string): KeyPair {
 
 /** Bytes canónicos que se firman: los campos que determinan la dosis, en CBOR. */
 export function orderSigningBytes(o: DoseOrder): Uint8Array {
-  return encodeCbor([o.orderId, o.seq, o.patient, o.drug, o.doseMg, Math.round(o.validFrom), Math.round(o.validUntil)]);
+  return encodeCbor([
+    o.orderId,
+    o.seq,
+    o.patient,
+    o.drug,
+    o.doseMg,
+    Math.round(o.validFrom),
+    Math.round(o.validUntil),
+  ]);
 }
 
 export function signOrder(o: DoseOrder, secretKey: Uint8Array): string {

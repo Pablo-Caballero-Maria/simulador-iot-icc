@@ -125,7 +125,12 @@ export function decodeVector(b: Uint8Array): HourlyVector {
 }
 
 /** Tira de ECG: cabecera de 32 bytes + 7 680 muestras int16 (30 s a 256 Hz). */
-export function encodeStrip(samplesMv: Float32Array, startTime: number, eventCode: number, seq: number): Uint8Array {
+export function encodeStrip(
+  samplesMv: Float32Array,
+  startTime: number,
+  eventCode: number,
+  seq: number,
+): Uint8Array {
   const n = STRIP_SECONDS * ECG_FS;
   const b = new Uint8Array(STRIP_BYTES);
   const d = new DataView(b.buffer);
@@ -138,7 +143,11 @@ export function encodeStrip(samplesMv: Float32Array, startTime: number, eventCod
   d.setUint16(14, n, true);
   for (let i = 0; i < n; i++) {
     const v = i < samplesMv.length ? samplesMv[i] : 0;
-    d.setInt16(STRIP_HEADER_BYTES + 2 * i, Math.max(-32768, Math.min(32767, Math.round(v / ECG_LSB_MV))), true);
+    d.setInt16(
+      STRIP_HEADER_BYTES + 2 * i,
+      Math.max(-32768, Math.min(32767, Math.round(v / ECG_LSB_MV))),
+      true,
+    );
   }
   d.setUint16(30, crc16(b.subarray(STRIP_HEADER_BYTES)), true);
   return b;

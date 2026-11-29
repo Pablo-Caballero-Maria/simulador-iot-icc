@@ -18,7 +18,9 @@ export function NarrationFeed() {
   const select = useSimStore((s) => s.selectNode);
   if (narrations.length === 0) {
     return (
-      <p className="text-xs text-slate-500">Pulsa «Reproducir» para empezar. Aquí se explica cada cosa que ocurre.</p>
+      <p className="text-xs text-slate-500">
+        Pulsa «Reproducir» para empezar. Aquí se explica cada cosa que ocurre.
+      </p>
     );
   }
   return (

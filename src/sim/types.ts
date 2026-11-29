@@ -7,7 +7,8 @@ import type { Emitter } from "./core/emitter";
 import type { SimParams } from "./params";
 
 /** Nodos del sistema (coinciden con los objetos de la escena 3D). */
-export type NodeId = "wearable" | "scale" | "station" | "dispenser" | "tower" | "cloud" | "hospital" | "ambulance";
+export type NodeId =
+  "wearable" | "scale" | "station" | "dispenser" | "tower" | "cloud" | "hospital" | "ambulance";
 
 /** Enlaces por los que viajan los mensajes. */
 export type LinkId = "ble" | "ble-scale" | "uart" | "lte-m" | "nb-iot" | "internet" | "hospital" | "sms";

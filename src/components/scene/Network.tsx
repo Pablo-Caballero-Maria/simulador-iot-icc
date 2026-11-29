@@ -42,7 +42,9 @@ export function Links() {
     if (cellLine.current) {
       const tech = view.cell.tech;
       const mat = cellLine.current.material;
-      mat.color.set(tech === "lte-m" ? LINK_COLORS["lte-m"] : tech === "nb-iot" ? LINK_COLORS["nb-iot"] : "#e11d48");
+      mat.color.set(
+        tech === "lte-m" ? LINK_COLORS["lte-m"] : tech === "nb-iot" ? LINK_COLORS["nb-iot"] : "#e11d48",
+      );
       mat.dashed = tech === null;
       mat.opacity = tech === null ? 0.5 : 0.7;
     }
@@ -68,7 +70,13 @@ export function Links() {
         dashSize={0.2}
         gapSize={0.2}
       />
-      <Line points={[STATION_POS, DISPENSER_POS]} color={LINK_COLORS.uart} lineWidth={1.5} transparent opacity={0.5} />
+      <Line
+        points={[STATION_POS, DISPENSER_POS]}
+        color={LINK_COLORS.uart}
+        lineWidth={1.5}
+        transparent
+        opacity={0.5}
+      />
       <Line
         ref={cellLine}
         points={[STATION_POS, TOWER_TOP]}
@@ -78,7 +86,13 @@ export function Links() {
         dashSize={1}
         gapSize={0.6}
       />
-      <Line points={[TOWER_TOP, CLOUD_POS]} color={LINK_COLORS.internet} lineWidth={1.5} transparent opacity={0.5} />
+      <Line
+        points={[TOWER_TOP, CLOUD_POS]}
+        color={LINK_COLORS.internet}
+        lineWidth={1.5}
+        transparent
+        opacity={0.5}
+      />
       <Line
         points={[CLOUD_POS, HOSPITAL_ROOF]}
         color={LINK_COLORS.hospital}

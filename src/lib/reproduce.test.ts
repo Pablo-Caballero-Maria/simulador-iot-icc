@@ -26,9 +26,13 @@ describe("runInWorker (Comlink)", () => {
     await expect(runInWorker({ seed: 6 }, { createWorker: () => failing })).rejects.toThrow("sin memoria");
     expect(failing.terminate).toHaveBeenCalled();
     const odd = fakeWorker({ run: () => ({ ...run, accuracy: 7 }) });
-    await expect(runInWorker({ seed: 6 }, { createWorker: () => odd })).rejects.toThrow("resultado inesperado");
+    await expect(runInWorker({ seed: 6 }, { createWorker: () => odd })).rejects.toThrow(
+      "resultado inesperado",
+    );
     const broken = brokenWorker("Uncaught SyntaxError");
-    await expect(runInWorker({ seed: 6 }, { createWorker: () => broken })).rejects.toThrow("Uncaught SyntaxError");
+    await expect(runInWorker({ seed: 6 }, { createWorker: () => broken })).rejects.toThrow(
+      "Uncaught SyntaxError",
+    );
     expect(broken.terminate).toHaveBeenCalled();
   });
 
@@ -40,9 +44,9 @@ describe("runInWorker (Comlink)", () => {
     await expect(pending).rejects.toThrow("cancelada");
     expect(worker.terminate).toHaveBeenCalled();
     const create = vi.fn();
-    await expect(runInWorker({ seed: 6 }, { signal: controller.signal, createWorker: create })).rejects.toThrow(
-      "cancelada",
-    );
+    await expect(
+      runInWorker({ seed: 6 }, { signal: controller.signal, createWorker: create }),
+    ).rejects.toThrow("cancelada");
     expect(create).not.toHaveBeenCalled();
   });
 });

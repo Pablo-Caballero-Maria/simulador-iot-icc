@@ -229,7 +229,9 @@ async function main() {
   };
   const out = join(import.meta.dirname, "../src/sim/wearable/rhythm-model.json");
   writeFileSync(out, `${JSON.stringify(model, null, 2)}\n`);
-  log(`Exactitud en prueba: ${(accFloat * 100).toFixed(2)} % (float) · ${(accInt8 * 100).toFixed(2)} % (INT8)`);
+  log(
+    `Exactitud en prueba: ${(accFloat * 100).toFixed(2)} % (float) · ${(accInt8 * 100).toFixed(2)} % (INT8)`,
+  );
   log(`Por clase (INT8): ${JSON.stringify(perClass)}`);
   log(`Matriz de confusión (filas = verdad): ${JSON.stringify(confusion)}`);
   log(`Modelo guardado en ${out} (${((Date.now() - t0) / 1000).toFixed(1)} s)`);
